@@ -1,16 +1,41 @@
 ---
-// 根路徑重導向到預設語言（靜態輸出使用 meta refresh）
+// 根路徑導向預設語言。GitHub Pages 無伺服器端 redirect，
+// 以 inline JS 立即跳轉（渲染前執行，肉眼不可見），meta refresh 為無 JS 後援。
 ---
 
 <!doctype html>
 <html lang="zh-TW">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>OIS Threat Research</title>
+    <script is:inline>location.replace('/zh-tw/' + location.search + location.hash);</script>
     <meta http-equiv="refresh" content="0; url=/zh-tw/" />
-    <link rel="canonical" href="https://ois-threat-research.github.io/zh-tw/" />
+    <link rel="canonical" href="https://oisthreat.com/zh-tw/" />
+    <style>
+      html {
+        background: #0a1526;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Inter, 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      }
+      a {
+        color: #93a5bc;
+        font-size: 13.5px;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+      }
+      a:hover {
+        color: #67e8cf;
+      }
+    </style>
   </head>
   <body>
-    <a href="/zh-tw/">Continue to OIS Threat Research →</a>
+    <a href="/zh-tw/">OIS Threat Research</a>
   </body>
 </html>

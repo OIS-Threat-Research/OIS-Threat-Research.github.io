@@ -1,5 +1,5 @@
 export const SITE = {
-  url: 'https://ois-threat-research.github.io',
+  url: 'https://oisthreat.com',
   titleZh: 'OIS Threat Research',
   titleEn: 'OIS Threat Research',
   taglineEn: 'Seeing farther. Looking deeper.',

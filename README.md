@@ -1,7 +1,7 @@
 # OIS Threat Research
 
 開啟資安（Open Information Security Inc.）威脅研究團隊的公開研究網站。
-正式站：<https://ois-threat-research.github.io/>
+正式站：<https://oisthreat.com/>
 
 ## 技術架構
 
