@@ -1,0 +1,49 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Props {
+  items: string[];
+  lang: Lang;
+}
+const { items, lang } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="keyfind" aria-label="Key findings">
+    <h2>{lang === 'zh-tw' ? 'Key findings' : 'Key findings'}</h2>
+    <ul>
+      {items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .keyfind {
+    background: var(--green-tint);
+    border: 1px solid var(--green-tint-border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 0 0 28px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-ink);
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 15px;
+    color: #163a2c;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+</style>

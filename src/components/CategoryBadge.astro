@@ -1,0 +1,13 @@
+---
+import { CATEGORY_LABEL, type Lang } from '../lib/site';
+
+interface Props {
+  category: string;
+  lang: Lang;
+}
+const { category, lang } = Astro.props;
+const meta = CATEGORY_LABEL[category] ?? CATEGORY_LABEL.report;
+const label = lang === 'zh-tw' ? meta.zh : meta.en;
+---
+
+<span class="badge" style={`background: var(--cat-${meta.cssVar}-bg); color: var(--cat-${meta.cssVar});`}>{label}</span>

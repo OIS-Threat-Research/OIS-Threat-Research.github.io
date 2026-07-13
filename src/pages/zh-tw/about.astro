@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+---
+
+<Base
+  title={`關於 | ${SITE.titleZh}`}
+  description="OIS Threat Research 是開啟資安（Open Information Security Inc.）的威脅研究團隊。"
+  lang="zh-tw"
+  path="/zh-tw/about/"
+  alternates={[
+    { lang: 'zh-TW', href: '/zh-tw/about/' },
+    { lang: 'en', href: '/en/about/' },
+  ]}
+>
+  <div class="container">
+    <h1>關於 OIS Threat Research</h1>
+    <div class="prose">
+      <p>
+        OIS Threat Research 是<a href={SITE.companyUrl}>開啟資安（Open Information Security Inc.）</a>的威脅研究團隊。
+        開啟資安成立於 2023 年，是華電聯網發展資安服務的子公司，為政府機關與企業客戶提供一站式資安服務。
+      </p>
+      <p>
+        本網站發布團隊的公開研究：台灣與東亞的威脅活動追蹤、惡意程式逆向分析、漏洞研究，
+        以及可直接部署的偵測與獵捕內容。除另有標示外，內容依 TLP:CLEAR（FIRST TLP 2.0）發布。
+      </p>
+      <div class="brand-block">
+        <img src="/brand/ois-lockup-bilingual.png" alt="開啟資安 Open InfoSec 雙語標準字" width="280" />
+      </div>
+      <h2>聯絡與揭露</h2>
+      <p>
+        負責任揭露政策、PGP 金鑰與引用格式頁面建置中。研究相關聯絡請透過
+        <a href={SITE.companyUrl}>openinfosec.com</a> 的官方管道。
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  h1 {
+    font-size: 28px;
+    margin: 44px 0 20px;
+  }
+  .brand-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin: 24px 0;
+    display: inline-block;
+  }
+</style>

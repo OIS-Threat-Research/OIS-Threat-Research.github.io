@@ -1,0 +1,16 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import { getResearchForPaths, slugOf } from '../../../lib/research';
+
+export async function getStaticPaths() {
+  const entries = await getResearchForPaths('zh-TW');
+  return entries.map((entry) => ({
+    params: { slug: slugOf(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticleLayout entry={entry} lang="zh-tw" />

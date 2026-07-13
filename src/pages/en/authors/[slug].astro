@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import AuthorLayout from '../../../layouts/AuthorLayout.astro';
+
+export async function getStaticPaths() {
+  const authors = await getCollection('authors');
+  return authors.map((author) => ({
+    params: { slug: author.id },
+    props: { author },
+  }));
+}
+
+const { author } = Astro.props;
+---
+
+<AuthorLayout author={author} lang="en" />

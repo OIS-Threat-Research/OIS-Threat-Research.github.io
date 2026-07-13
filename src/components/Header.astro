@@ -1,0 +1,138 @@
+---
+import { NAV, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const nav = NAV[lang];
+const otherLang: Lang = lang === 'zh-tw' ? 'en' : 'zh-tw';
+const langLabel = lang === 'zh-tw' ? 'EN' : '中';
+const menuLabel = lang === 'zh-tw' ? '選單' : 'Menu';
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container inner">
+    {/* 官方標誌以淺色底設計；深色頁首使用文字 lockup */}
+    <a class="brand" href={`/${lang}/`}>OIS <span>Threat Research</span></a>
+
+    <nav class="nav" aria-label={lang === 'zh-tw' ? '主導覽' : 'Main navigation'}>
+      {nav.map((item) => (
+        <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <a href={`/${otherLang}/`} class="lang-switch" aria-label={lang === 'zh-tw' ? 'Switch to English' : '切換至中文'}>
+        {langLabel}
+      </a>
+    </nav>
+
+    <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label={menuLabel}>
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    {nav.map((item) => (
+      <a href={item.href}>{item.label}</a>
+    ))}
+    <a href={`/${otherLang}/`}>{langLabel}</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--navy-900);
+    border-bottom: 1px solid #17263c;
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .brand {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--on-dark);
+    letter-spacing: 0.01em;
+  }
+  .brand:hover {
+    text-decoration: none;
+    color: var(--mint);
+  }
+  .brand span {
+    color: var(--on-dark-3);
+    font-weight: 500;
+  }
+  .nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    font-size: 13.5px;
+  }
+  .nav a {
+    color: #b6c3d4;
+  }
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    color: var(--mint);
+    text-decoration: none;
+  }
+  .lang-switch {
+    border: 1px solid var(--navy-700);
+    border-radius: 4px;
+    padding: 3px 10px;
+  }
+  .menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 10px 6px;
+    cursor: pointer;
+  }
+  .menu-btn i {
+    width: 20px;
+    height: 2px;
+    background: var(--on-dark);
+    border-radius: 1px;
+  }
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: var(--navy-950);
+    padding: 8px 24px 20px;
+  }
+  .mobile-menu a {
+    color: var(--on-dark);
+    padding: 12px 0;
+    font-size: 15px;
+    border-bottom: 1px solid var(--navy-700);
+  }
+
+  @media (max-width: 767px) {
+    .nav {
+      display: none;
+    }
+    .menu-btn {
+      display: flex;
+    }
+    .mobile-menu:not([hidden]) {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    if (menu) menu.hidden = open;
+  });
+</script>

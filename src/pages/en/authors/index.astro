@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../lib/site';
+
+const authors = (await getCollection('authors')).sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<Base
+  title={`Authors | ${SITE.titleEn}`}
+  description="The researchers behind OIS Threat Research."
+  lang="en"
+  path="/en/authors/"
+  alternates={[
+    { lang: 'zh-TW', href: '/zh-tw/authors/' },
+    { lang: 'en', href: '/en/authors/' },
+  ]}
+>
+  <div class="container">
+    <h1>Authors</h1>
+    <div class="grid">
+      {authors.map((a) => (
+        <a class="card" href={`/en/authors/${a.id}/`}>
+          <span class="avatar" aria-hidden="true">{(a.data.nameEn ?? a.data.name).slice(0, 1)}</span>
+          <div>
+            <p class="name">{a.data.nameEn ?? a.data.name}</p>
+            {(a.data.titleEn ?? a.data.titleZh) && <p class="role">{a.data.titleEn ?? a.data.titleZh}</p>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  h1 {
+    font-size: 28px;
+    margin: 44px 0 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    color: var(--ink);
+  }
+  .card:hover {
+    text-decoration: none;
+    border-color: var(--green-deep);
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--green-deep);
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .name {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .role {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 2px 0 0;
+  }
+</style>

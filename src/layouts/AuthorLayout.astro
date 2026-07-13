@@ -1,0 +1,156 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import ArticleRow from '../components/ArticleRow.astro';
+import { SITE, type Lang } from '../lib/site';
+import { getResearch } from '../lib/research';
+
+interface Props {
+  author: CollectionEntry<'authors'>;
+  lang: Lang;
+}
+const { author, lang } = Astro.props;
+const zh = lang === 'zh-tw';
+const a = author.data;
+const name = zh ? a.name : (a.nameEn ?? a.name);
+const title = zh ? a.titleZh : (a.titleEn ?? a.titleZh);
+const bio = zh ? a.bioZh : (a.bioEn ?? a.bioZh);
+const path = `/${lang}/authors/${author.id}/`;
+
+const collectionLang = zh ? 'zh-TW' : 'en';
+const articles = (await getResearch(collectionLang)).filter((entry) =>
+  entry.data.authors.some((ref) => ref.id === author.id)
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name,
+  jobTitle: title,
+  worksFor: { '@type': 'Organization', name: 'Open Information Security Inc.', url: SITE.companyUrl },
+  url: new URL(path, SITE.url).href,
+};
+---
+
+<Base
+  title={`${name} | ${SITE.titleZh}`}
+  description={bio ?? `${name} — OIS Threat Research`}
+  lang={lang}
+  path={path}
+  alternates={[
+    { lang: 'zh-TW', href: `/zh-tw/authors/${author.id}/` },
+    { lang: 'en', href: `/en/authors/${author.id}/` },
+  ]}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="profile">
+      <span class="avatar" aria-hidden="true">{name.slice(0, 1)}</span>
+      <div>
+        <h1>{name}</h1>
+        {title && <p class="role">{title}</p>}
+        {a.expertise.length > 0 && (
+          <div class="tags">
+            {a.expertise.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+        {a.links && (
+          <p class="links">
+            {a.links.github && <a href={a.links.github}>GitHub</a>}
+            {a.links.website && <a href={a.links.website}>Website</a>}
+            {a.links.blog && <a href={a.links.blog}>Blog</a>}
+            {a.links.x && <a href={a.links.x}>X</a>}
+          </p>
+        )}
+      </div>
+    </header>
+
+    {bio && <p class="bio">{bio}</p>}
+
+    <section aria-labelledby="pub-h">
+      <h2 id="pub-h">{zh ? '發表研究' : 'Published research'}</h2>
+      {articles.length > 0 ? (
+        <div class="list">
+          {articles.map((entry) => (
+            <ArticleRow entry={entry} lang={lang} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">{zh ? '尚無公開發表的研究。' : 'No public research published yet.'}</p>
+      )}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .profile {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 44px 0 20px;
+  }
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--green-deep);
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  h1 {
+    font-size: 26px;
+    margin: 0;
+  }
+  .role {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin: 4px 0 0;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .tag {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    background: #eef1f6;
+    padding: 2px 9px;
+    border-radius: 3px;
+  }
+  .links {
+    margin: 8px 0 0;
+    font-size: 13px;
+    display: flex;
+    gap: 14px;
+  }
+  .bio {
+    max-width: var(--content-w);
+    font-size: 15px;
+    color: #33414f;
+    line-height: 1.8;
+    margin: 0 0 32px;
+  }
+  h2 {
+    font-size: 20px;
+    margin: 0 0 12px;
+  }
+  .list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px 22px;
+  }
+  .empty {
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+</style>

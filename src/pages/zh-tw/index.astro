@@ -1,0 +1,212 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import CategoryBadge from '../../components/CategoryBadge.astro';
+import AssessmentChip from '../../components/AssessmentChip.astro';
+import { SITE, formatDate } from '../../lib/site';
+import { getResearch, slugOf } from '../../lib/research';
+
+import { getEntries } from 'astro:content';
+
+const research = await getResearch('zh-TW');
+const [featured, ...rest] = research;
+const latest = rest.slice(0, 5);
+const featuredAuthors = featured ? (await getEntries(featured.data.authors)).map((a) => a.data.name) : [];
+---
+
+<Base
+  title={`${SITE.titleZh} — 開啟資安威脅研究`}
+  description="OIS Threat Research 是開啟資安的威脅研究團隊，聚焦台灣與東亞的威脅活動——從第一線 IR 案件、惡意程式逆向到可直接部署的偵測內容。"
+  lang="zh-tw"
+  path="/zh-tw/"
+  alternates={[
+    { lang: 'zh-TW', href: '/zh-tw/' },
+    { lang: 'en', href: '/en/' },
+  ]}
+>
+  <section class="hero">
+    <div class="container inner">
+      <div class="he">
+        <p class="ey">開啟資安 · OIS Threat Research</p>
+        <h1>Seeing farther.<br />Looking deeper.</h1>
+        <p class="sub">
+          「我們看得更遠更廣」是開啟資安的承諾；Threat Research
+          團隊把這份視野帶進威脅深處——從第一線 IR 案件、惡意程式逆向到可直接部署的偵測內容。
+        </p>
+        <div class="cta">
+          <a class="btn btn-dark-primary" href="/zh-tw/research/">最新研究</a>
+          <a class="btn btn-dark-outline" href="/zh-tw/about/">關於我們</a>
+        </div>
+      </div>
+
+      {featured ? (
+        <a class="feat" href={`/zh-tw/research/${slugOf(featured)}/`}>
+          <div class="fbody">
+            <div class="fbadges">
+              <CategoryBadge category={featured.data.category} lang="zh-tw" />
+              <AssessmentChip assessment={featured.data.assessment} cvss={featured.data.cvss} />
+              {featured.data.draft && <span class="fdraft">DRAFT</span>}
+            </div>
+            <h2>{featured.data.title}</h2>
+            <p>{featured.data.description}</p>
+            <p class="fmeta">
+              {formatDate(featured.data.published, 'zh-tw')} · {featuredAuthors.join('、')} ·{' '}
+              {featured.data.reportId}
+            </p>
+            <span class="readmore">Read research →</span>
+          </div>
+        </a>
+      ) : (
+        <div class="feat empty">
+          <p class="fmeta">首批研究發布準備中。</p>
+          <p class="fsub">發布後，最新的旗艦研究會出現在這裡。</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="container latest" aria-labelledby="latest-h">
+    <div class="sec-head">
+      <h2 id="latest-h">Latest research 最新研究</h2>
+      <a href="/zh-tw/research/">全部研究 →</a>
+    </div>
+    {latest.length > 0 ? (
+      <div class="list">
+        {latest.map((entry) => (
+          <ArticleRow entry={entry} lang="zh-tw" />
+        ))}
+      </div>
+    ) : (
+      !featured && <p class="empty-note">研究文章即將發布，歡迎先訂閱 <a href="/zh-tw/rss.xml">RSS</a>。</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .hero {
+    background: var(--navy-900);
+    padding: 52px 0 56px;
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .ey {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ois-green);
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.5vw, 44px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+    color: #f2f6fb;
+  }
+  .sub {
+    font-size: 15px;
+    color: var(--on-dark-2);
+    margin: 0 0 24px;
+    max-width: 46ch;
+    line-height: 1.75;
+  }
+  .cta {
+    display: flex;
+    gap: 10px;
+  }
+  .feat {
+    display: block;
+    background: var(--navy-800);
+    border: 1px solid var(--navy-700);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .feat:hover {
+    text-decoration: none;
+    border-color: var(--ois-green);
+  }
+  .fbody {
+    padding: 22px 24px;
+  }
+  .fbadges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .fdraft {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: var(--med-tint);
+    color: var(--med-text);
+    border: 1px dashed var(--med);
+  }
+  .feat h2 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: #f2f6fb;
+    line-height: 1.45;
+  }
+  .feat p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--on-dark-2);
+    line-height: 1.65;
+  }
+  .fmeta {
+    font-size: 12px;
+    color: var(--on-dark-3);
+  }
+  .readmore {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mint);
+  }
+  .feat.empty {
+    padding: 32px 24px;
+  }
+  .fsub {
+    color: var(--on-dark-3);
+    font-size: 13px;
+    margin: 6px 0 0;
+  }
+  .latest {
+    padding-top: 44px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .sec-head h2 {
+    font-size: 21px;
+    margin: 0;
+  }
+  .sec-head a {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px 22px;
+  }
+  .empty-note {
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+  @media (max-width: 1023px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

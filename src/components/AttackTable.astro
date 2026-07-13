@@ -1,0 +1,45 @@
+---
+interface Row {
+  tactic: string;
+  id: string;
+  note?: string;
+}
+interface Props {
+  rows: Row[];
+}
+const { rows } = Astro.props;
+---
+
+{rows.length > 0 && (
+  <div class="dtable-wrap">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th style="width: 24%">Tactic</th>
+          <th style="width: 18%">Technique</th>
+          <th>Procedure</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td>{r.tactic}</td>
+            <td>
+              <a class="tid" href={`https://attack.mitre.org/techniques/${r.id.replace('.', '/')}/`}>{r.id}</a>
+            </td>
+            <td>{r.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style>
+  .tid {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

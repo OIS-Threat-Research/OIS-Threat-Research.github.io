@@ -1,0 +1,161 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Ioc {
+  type: string;
+  value: string;
+  firstSeen?: string;
+  lastVerified?: string;
+  status?: string;
+  confidence: string;
+}
+interface Observable {
+  type: string;
+  value: string;
+  firstSeen?: string;
+  note?: string;
+}
+interface Props {
+  iocs: Ioc[];
+  observables?: Observable[];
+  lang: Lang;
+}
+const { iocs, observables = [], lang } = Astro.props;
+const zh = lang === 'zh-tw';
+
+const STATUS_TONE: Record<string, string> = {
+  active: 'crit',
+  compromised: 'crit',
+  revoked: 'crit',
+  sinkholed: 'green',
+  valid: 'green',
+  inactive: 'low',
+  expired: 'low',
+  disabled: 'low',
+};
+
+const TYPE_LABEL: Record<string, string> = {
+  domain: 'Domain',
+  ipv4: 'IPv4',
+  ipv6: 'IPv6',
+  url: 'URL',
+  email: 'Email',
+  certificate: 'Certificate',
+  sha256: 'SHA256',
+  sha1: 'SHA1',
+  md5: 'MD5',
+};
+
+function cap(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+---
+
+{iocs.length > 0 && (
+  <div class="dtable-wrap">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th style="width: 11%">Type</th>
+          <th>Indicator</th>
+          <th style="width: 13%">First seen</th>
+          <th style="width: 14%">Last verified</th>
+          <th style="width: 13%">Confidence</th>
+          <th style="width: 13%">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {iocs.map((i) => (
+          <tr>
+            <td>{TYPE_LABEL[i.type] ?? i.type}</td>
+            <td class="defang">{i.value}</td>
+            <td>{i.firstSeen ?? '—'}</td>
+            <td>{i.lastVerified ?? '—'}</td>
+            <td><span class="chip-conf">{cap(i.confidence)}</span></td>
+            <td>
+              {i.status ? (
+                <span class={`ioc-st tone-${STATUS_TONE[i.status] ?? 'low'}`}>{i.status.toUpperCase()}</span>
+              ) : (
+                <span class="none">—</span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+{observables.length > 0 && (
+  <div class="dtable-wrap obs">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th colspan="3" class="obs-head">
+            {zh
+              ? 'Observables — 觀察到但尚未確認，不包含在正式 IOC bundle'
+              : 'Observables — observed but unconfirmed; excluded from the official IOC bundle'}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {observables.map((o) => (
+          <tr>
+            <td style="width: 11%">{TYPE_LABEL[o.type] ?? o.type}</td>
+            <td class="defang">{o.value}</td>
+            <td style="width: 40%">
+              <span class="ioc-st tone-med">UNVERIFIED</span>
+              {o.firstSeen && <span class="obs-meta"> first seen {o.firstSeen}</span>}
+              {o.note && <span class="obs-meta"> · {o.note}</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style>
+  .ioc-st {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .tone-crit {
+    background: var(--crit-tint);
+    color: var(--crit-text);
+  }
+  .tone-green {
+    background: var(--green-tint);
+    color: var(--green-ink);
+  }
+  .tone-med {
+    background: var(--med-tint);
+    color: var(--med-text);
+  }
+  .tone-low {
+    background: var(--low-tint);
+    color: var(--low-text);
+  }
+  .none {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .obs {
+    margin-top: 14px;
+    border-style: dashed;
+  }
+  .obs-head {
+    color: var(--med-text);
+    background: var(--med-tint);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+  .obs-meta {
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>

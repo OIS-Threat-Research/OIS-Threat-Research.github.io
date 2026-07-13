@@ -1,0 +1,28 @@
+---
+import { ASSESSMENT_LABEL } from '../lib/site';
+
+interface Props {
+  assessment?: string;
+  cvss?: number;
+}
+const { assessment, cvss } = Astro.props;
+
+let label: string | null = null;
+let tone: 'crit' | 'high' | 'med' | 'low' = 'low';
+
+if (typeof cvss === 'number') {
+  tone = cvss >= 9 ? 'crit' : cvss >= 7 ? 'high' : cvss >= 4 ? 'med' : 'low';
+  const sev = cvss >= 9 ? 'Critical' : cvss >= 7 ? 'High' : cvss >= 4 ? 'Medium' : 'Low';
+  label = `CVSS ${cvss.toFixed(1)} ${sev}`;
+} else if (assessment && ASSESSMENT_LABEL[assessment]) {
+  label = ASSESSMENT_LABEL[assessment].label;
+  tone = ASSESSMENT_LABEL[assessment].tone;
+}
+---
+
+{label && (
+  <span class="chip-assess" style={`background: var(--${tone}-tint); color: var(--${tone}-text);`}>
+    <span class="dot" style={`background: var(--${tone});`}></span>
+    {label}
+  </span>
+)}

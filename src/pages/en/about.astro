@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+---
+
+<Base
+  title={`About | ${SITE.titleEn}`}
+  description="OIS Threat Research is the threat research team of Open Information Security Inc. (Open InfoSec), Taiwan."
+  lang="en"
+  path="/en/about/"
+  alternates={[
+    { lang: 'zh-TW', href: '/zh-tw/about/' },
+    { lang: 'en', href: '/en/about/' },
+  ]}
+>
+  <div class="container">
+    <h1>About OIS Threat Research</h1>
+    <div class="prose">
+      <p>
+        OIS Threat Research is the threat research team of
+        <a href={SITE.companyUrl}>Open Information Security Inc. (Open InfoSec)</a>, a Taiwan-based
+        security services company founded in 2023 as a subsidiary of HwaCom Systems.
+      </p>
+      <p>
+        This site publishes the team's public research: threat activity affecting Taiwan and the
+        Asia-Pacific region, malware reverse engineering, vulnerability research, and deployable
+        detection content. Unless otherwise marked, content is published as TLP:CLEAR under FIRST TLP 2.0.
+      </p>
+      <h2>Contact and disclosure</h2>
+      <p>
+        Responsible disclosure policy, PGP keys, and citation guidance are being prepared. For
+        research-related contact, use the official channels at <a href={SITE.companyUrl}>openinfosec.com</a>.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  h1 {
+    font-size: 28px;
+    margin: 44px 0 20px;
+  }
+</style>

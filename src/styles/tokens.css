@@ -1,0 +1,56 @@
+/* OIS Threat Research — design tokens
+   色彩、字體與版面的單一事實來源。
+   注意：--ois-green 與 --mint 在白底上對比不足，白底文字與連結一律使用 --green-deep。 */
+:root {
+  /* 品牌外框層（深色） */
+  --navy-950: #060d18;
+  --navy-900: #0a1526;
+  --navy-800: #101f35;
+  --navy-700: #1e3049;
+  --code-bg: #0b1220;
+
+  /* 閱讀正文層（淺色） */
+  --paper: #f6f8fb;
+  --card: #ffffff;
+  --border: #dfe6ee;
+  --ink: #16202e;
+  --ink-2: #51627a;
+  --muted: #607086;   /* 重要小字（4.75:1 on paper） */
+  --faint: #8494a7;   /* 僅裝飾、disabled、大字 */
+  --on-dark: #e9eff6;
+  --on-dark-2: #93a5bc;
+  --on-dark-3: #7d8fa8;
+
+  /* 品牌色（開啟資安 CI） */
+  --ois-blue: #004ea2;
+  --ois-green: #45b683;   /* 只用於深色底 */
+  --green-deep: #157a56;  /* 淺色底連結與強調 */
+  --mint: #67e8cf;        /* 深色底 hover */
+  --green-tint: #e9f6f0;
+  --green-tint-border: #bfe5d4;
+  --green-ink: #11694a;
+  --coral: #ff5c57;       /* 只用於深色底重點標記 */
+
+  /* 評估色階（依內容類型分流使用） */
+  --crit: #be352d;   --crit-text: #9c2b24; --crit-tint: #faeae9;
+  --high: #c2620a;   --high-text: #9c4e07; --high-tint: #fcf0e2;
+  --med: #a67c00;    --med-text: #7d5f00;  --med-tint: #faf3dc;
+  --low: #5d6f84;    --low-text: #4c5e73;  --low-tint: #edf1f6;
+
+  /* 分類色 */
+  --cat-actor: #a02d26;    --cat-actor-bg: #faeae9;
+  --cat-malware: #0b4f8f;  --cat-malware-bg: #e7f0fa;
+  --cat-vuln: #9c4e07;     --cat-vuln-bg: #fcf0e2;
+  --cat-detect: #33475e;   --cat-detect-bg: #e9eef5;
+  --cat-campaign: #4c3d8f; --cat-campaign-bg: #ece9f7;
+  --cat-report: #33475e;   --cat-report-bg: #e9eef5;
+
+  /* 字體 */
+  --font-sans: 'Inter Variable', Inter, 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* 版面 */
+  --radius: 6px;
+  --maxw: 1200px;
+  --content-w: 42em; /* 中文正文欄寬（約 34–42 字/行） */
+}

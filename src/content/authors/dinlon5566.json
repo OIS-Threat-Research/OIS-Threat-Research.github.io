@@ -1,0 +1,14 @@
+{
+  "name": "Dinlon",
+  "nameEn": "Dinlon",
+  "titleZh": "資安分析師",
+  "titleEn": "Security Researcher",
+  "bioZh": "專注於逆向工程與惡意程式研究，涉獵弱點研究與 Web 滲透測試。",
+  "bioEn": "Security researcher focused on reverse engineering and malware research, with experience in vulnerability research and web penetration testing. ",
+  "expertise": ["逆向工程", "惡意程式研究", "弱點研究", "Web 滲透測試", "CTF"],
+  "links": {
+    "github": "https://github.com/dinlon5566",
+    "website": "https://dinlon5566.com",
+    "blog": "https://blog.dinlon5566.com"
+  }
+}

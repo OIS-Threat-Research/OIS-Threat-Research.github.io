@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleRow from '../../../components/ArticleRow.astro';
+import { SITE } from '../../../lib/site';
+import { getResearch } from '../../../lib/research';
+
+const research = await getResearch('zh-TW');
+---
+
+<Base
+  title={`Research | ${SITE.titleZh}`}
+  description="OIS Threat Research 的全部公開研究：威脅活動分析、惡意程式逆向、漏洞研究與偵測內容。"
+  lang="zh-tw"
+  path="/zh-tw/research/"
+  alternates={[
+    { lang: 'zh-TW', href: '/zh-tw/research/' },
+    { lang: 'en', href: '/en/research/' },
+  ]}
+>
+  <div class="container">
+    <h1>Research</h1>
+    {research.length > 0 ? (
+      <div class="list">
+        {research.map((entry) => (
+          <ArticleRow entry={entry} lang="zh-tw" />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">研究文章即將發布，歡迎先訂閱 <a href="/zh-tw/rss.xml">RSS</a>。</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  h1 {
+    font-size: 28px;
+    margin: 44px 0 20px;
+  }
+  .list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px 22px;
+  }
+  .empty {
+    color: var(--ink-2);
+  }
+</style>

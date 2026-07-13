@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import CategoryBadge from '../../components/CategoryBadge.astro';
+import AssessmentChip from '../../components/AssessmentChip.astro';
+import { SITE, formatDate } from '../../lib/site';
+import { getResearch, slugOf } from '../../lib/research';
+
+import { getEntries } from 'astro:content';
+
+const research = await getResearch('en');
+const [featured, ...rest] = research;
+const latest = rest.slice(0, 5);
+const featuredAuthors = featured
+  ? (await getEntries(featured.data.authors)).map((a) => a.data.nameEn ?? a.data.name)
+  : [];
+---
+
+<Base
+  title={`${SITE.titleEn} — threat research from Taiwan`}
+  description="OIS Threat Research is the threat research team of Open Information Security Inc., focused on threat activity affecting Taiwan and the Asia-Pacific region."
+  lang="en"
+  path="/en/"
+  alternates={[
+    { lang: 'zh-TW', href: '/zh-tw/' },
+    { lang: 'en', href: '/en/' },
+  ]}
+>
+  <section class="hero">
+    <div class="container inner">
+      <div class="he">
+        <p class="ey">Open InfoSec · OIS Threat Research</p>
+        <h1>Seeing farther.<br />Looking deeper.</h1>
+        <p class="sub">
+          Frontline incident response, malware reverse engineering, and deployable detection content —
+          covering threat activity that affects Taiwan and the broader Asia-Pacific region.
+        </p>
+        <div class="cta">
+          <a class="btn btn-dark-primary" href="/en/research/">Latest research</a>
+          <a class="btn btn-dark-outline" href="/en/about/">About</a>
+        </div>
+      </div>
+
+      {featured ? (
+        <a class="feat" href={`/en/research/${slugOf(featured)}/`}>
+          <div class="fbody">
+            <div class="fbadges">
+              <CategoryBadge category={featured.data.category} lang="en" />
+              <AssessmentChip assessment={featured.data.assessment} cvss={featured.data.cvss} />
+              {featured.data.draft && <span class="fdraft">DRAFT</span>}
+            </div>
+            <h2>{featured.data.title}</h2>
+            <p>{featured.data.description}</p>
+            <p class="fmeta">
+              {formatDate(featured.data.published, 'en')} · {featuredAuthors.join(', ')} ·{' '}
+              {featured.data.reportId}
+            </p>
+            <span class="readmore">Read research →</span>
+          </div>
+        </a>
+      ) : (
+        <div class="feat empty">
+          <p class="fmeta">First publications are in preparation.</p>
+          <p class="fsub">
+            Most research is published in Traditional Chinese first — see the
+            <a href="/zh-tw/">zh-TW edition</a>.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="container latest" aria-labelledby="latest-h">
+    <div class="sec-head">
+      <h2 id="latest-h">Latest research</h2>
+      <a href="/en/research/">All research →</a>
+    </div>
+    {latest.length > 0 ? (
+      <div class="list">
+        {latest.map((entry) => (
+          <ArticleRow entry={entry} lang="en" />
+        ))}
+      </div>
+    ) : (
+      !featured && (
+        <p class="empty-note">
+          English publications are in preparation — subscribe to the <a href="/en/rss.xml">RSS feed</a>.
+        </p>
+      )
+    )}
+  </section>
+</Base>
+
+<style>
+  .hero {
+    background: var(--navy-900);
+    padding: 52px 0 56px;
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .ey {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ois-green);
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.5vw, 44px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+    color: #f2f6fb;
+  }
+  .sub {
+    font-size: 15px;
+    color: var(--on-dark-2);
+    margin: 0 0 24px;
+    max-width: 52ch;
+    line-height: 1.75;
+  }
+  .cta {
+    display: flex;
+    gap: 10px;
+  }
+  .feat {
+    display: block;
+    background: var(--navy-800);
+    border: 1px solid var(--navy-700);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .feat:hover {
+    text-decoration: none;
+    border-color: var(--ois-green);
+  }
+  .fbody {
+    padding: 22px 24px;
+  }
+  .fbadges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .fdraft {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: var(--med-tint);
+    color: var(--med-text);
+    border: 1px dashed var(--med);
+  }
+  .feat h2 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: #f2f6fb;
+    line-height: 1.45;
+  }
+  .feat p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--on-dark-2);
+    line-height: 1.65;
+  }
+  .fmeta {
+    font-size: 12px;
+    color: var(--on-dark-3);
+  }
+  .readmore {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mint);
+  }
+  .feat.empty {
+    padding: 32px 24px;
+  }
+  .feat.empty a {
+    color: var(--mint);
+  }
+  .fsub {
+    color: var(--on-dark-3);
+    font-size: 13px;
+    margin: 6px 0 0;
+  }
+  .latest {
+    padding-top: 44px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .sec-head h2 {
+    font-size: 21px;
+    margin: 0;
+  }
+  .sec-head a {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px 22px;
+  }
+  .empty-note {
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+  @media (max-width: 1023px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

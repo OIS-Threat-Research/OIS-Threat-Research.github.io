@@ -1,0 +1,12 @@
+.claude/
+.codex/
+開啟資安Logo/
+
+# build
+node_modules/
+dist/
+.astro/
+
+# OS noise
+.DS_Store
+Thumbs.db

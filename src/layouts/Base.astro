@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, type Lang } from '../lib/site';
+
+interface Alternate {
+  lang: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  /** 頁面相對路徑（用於 canonical），例如 /zh-tw/research/foo/ */
+  path: string;
+  alternates?: Alternate[];
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, lang, path, alternates = [], ogImage, jsonLd } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const htmlLang = lang === 'zh-tw' ? 'zh-TW' : 'en';
+const skipLabel = lang === 'zh-tw' ? '跳至主要內容' : 'Skip to content';
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/brand/ois-mark.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.titleEn} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, SITE.url).href} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={new URL(a.href, SITE.url).href} />)}
+    {alternates.length > 0 && (
+      <link rel="alternate" hreflang="x-default" href={new URL(alternates.find((a) => a.lang === 'zh-TW')?.href ?? path, SITE.url).href} />
+    )}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.titleEn} (${htmlLang})`}
+      href={new URL(`/${lang}/rss.xml`, SITE.url).href}
+    />
+    <meta name="generator" content={Astro.generator} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{skipLabel}</a>
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

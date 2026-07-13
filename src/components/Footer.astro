@@ -1,0 +1,66 @@
+---
+import { SITE, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const zh = lang === 'zh-tw';
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>
+      <p class="brandline">
+        <b>OIS Threat Research</b> — {SITE.endorsementEn}
+        {zh && <>（<a href={SITE.companyUrl}>開啟資安</a>）</>}
+        {!zh && <>(<a href={SITE.companyUrl}>Open InfoSec</a>)</>}
+      </p>
+      <p class="tagline">{SITE.taglineEn}</p>
+    </div>
+    <nav class="links" aria-label={zh ? '頁尾連結' : 'Footer links'}>
+      <a href={`/${lang}/rss.xml`}>RSS</a>
+      <a href={SITE.github}>GitHub</a>
+      <a href={SITE.companyUrl}>openinfosec.com</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-950);
+    color: var(--on-dark-3);
+    margin-top: 64px;
+  }
+  .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .brandline {
+    margin: 0 0 4px;
+    font-size: 13px;
+  }
+  .brandline b {
+    color: var(--on-dark-2);
+  }
+  .tagline {
+    margin: 0;
+    font-size: 12px;
+  }
+  .links {
+    display: flex;
+    gap: 18px;
+    font-size: 12.5px;
+  }
+  a {
+    color: var(--on-dark-2);
+  }
+  a:hover {
+    color: var(--mint);
+  }
+</style>

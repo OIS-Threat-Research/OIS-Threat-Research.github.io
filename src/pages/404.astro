@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+
+<Base title={`404 | ${SITE.titleZh}`} description="頁面不存在。" lang="zh-tw" path="/404">
+  <div class="container wrap">
+    <p class="code mono">404</p>
+    <h1>找不到這個頁面</h1>
+    <p class="sub">頁面可能已移動或不存在。No such page — it may have moved.</p>
+    <p><a href="/zh-tw/">回首頁 →</a> · <a href="/zh-tw/research/">全部研究 →</a></p>
+  </div>
+</Base>
+
+<style>
+  .wrap {
+    padding: 96px 24px;
+    text-align: center;
+  }
+  .code {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 10px;
+  }
+  .sub {
+    color: var(--ink-2);
+    margin: 0 0 20px;
+  }
+</style>

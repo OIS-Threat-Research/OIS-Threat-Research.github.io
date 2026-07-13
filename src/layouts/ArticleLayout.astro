@@ -1,0 +1,288 @@
+---
+import { render, getEntries } from 'astro:content';
+import Base from './Base.astro';
+import CategoryBadge from '../components/CategoryBadge.astro';
+import AssessmentChip from '../components/AssessmentChip.astro';
+import KeyFindings from '../components/KeyFindings.astro';
+import AttackTable from '../components/AttackTable.astro';
+import IocTable from '../components/IocTable.astro';
+import { SITE, formatDate, type Lang } from '../lib/site';
+import { slugOf, getAlternates, type ResearchEntry } from '../lib/research';
+
+interface Props {
+  entry: ResearchEntry;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const zh = lang === 'zh-tw';
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const authorEntries = await getEntries(d.authors);
+const authorName = (a: (typeof authorEntries)[number]) => (zh ? a.data.name : (a.data.nameEn ?? a.data.name));
+const slug = slugOf(entry);
+const path = `/${lang}/research/${slug}/`;
+const alternates = (await getAlternates(entry)).map((alt) => ({
+  lang: alt.data.lang,
+  href: `/${alt.data.lang === 'zh-TW' ? 'zh-tw' : 'en'}/research/${slugOf(alt)}/`,
+}));
+alternates.push({ lang: d.lang, href: path });
+
+const ENTITY_TONE: Record<string, string> = {
+  actor: 'actor',
+  malware: 'malware',
+  technique: 'vuln',
+  vulnerability: 'vuln',
+  campaign: 'campaign',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: d.title,
+  description: d.description,
+  inLanguage: d.lang,
+  datePublished: d.published.toISOString(),
+  dateModified: (d.updated ?? d.published).toISOString(),
+  author: authorEntries.map((a) => ({
+    '@type': 'Person',
+    name: authorName(a),
+    url: new URL(`/${lang}/authors/${a.id}/`, SITE.url).href,
+  })),
+  publisher: {
+    '@type': 'Organization',
+    name: 'Open Information Security Inc.',
+    url: SITE.companyUrl,
+  },
+  identifier: d.reportId,
+  url: new URL(path, SITE.url).href,
+};
+
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Base title={`${d.title} | ${SITE.titleZh}`} description={d.description} lang={lang} path={path} alternates={alternates} jsonLd={jsonLd}>
+  <header class="art-head">
+    <div class="container">
+      <nav class="crumb" aria-label={zh ? '路徑' : 'Breadcrumb'}>
+        <a href={`/${lang}/research/`}>Research</a> / <b>{d.reportId}</b>
+      </nav>
+      <div class="badges">
+        <CategoryBadge category={d.category} lang={lang} />
+        <AssessmentChip assessment={d.assessment} cvss={d.cvss} />
+        {d.draft && <span class="badge draft">DRAFT</span>}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.description}</p>
+      <p class="meta">
+        {authorEntries.map((a, i) => (
+          <>
+            {i > 0 && (zh ? '、' : ', ')}
+            <a class="author-link" href={`/${lang}/authors/${a.id}/`}>{authorName(a)}</a>
+          </>
+        ))}
+        {' '}· {zh ? '發布' : 'Published'}{' '}
+        <time datetime={d.published.toISOString().slice(0, 10)}>{formatDate(d.published, lang)}</time>
+        {d.updated && (
+          <>
+            {' '}· {zh ? '更新' : 'Updated'}{' '}
+            <time datetime={d.updated.toISOString().slice(0, 10)}>{formatDate(d.updated, lang)}</time>
+          </>
+        )}
+      </p>
+      <div class="scope">
+        {d.regions.length > 0 && <span><b>{zh ? '地區' : 'Regions'}</b> {d.regions.join(' · ')}</span>}
+        {d.industries.length > 0 && <span><b>{zh ? '產業' : 'Industries'}</b> {d.industries.join(' · ')}</span>}
+        {d.platforms.length > 0 && <span><b>{zh ? '平台' : 'Platforms'}</b> {d.platforms.join(' · ')}</span>}
+        {d.attributionConfidence && (
+          <span><b>{zh ? '歸因信心' : 'Attribution'}</b> {d.attributionConfidence}</span>
+        )}
+      </div>
+      {d.relatedEntities.length > 0 && (
+        <div class="scope entities">
+          {d.relatedEntities.map((e) => (
+            <span style={`background: var(--cat-${ENTITY_TONE[e.type] ?? 'detect'}-bg);`}>
+              <b style={`color: var(--cat-${ENTITY_TONE[e.type] ?? 'detect'});`}>{e.type}</b> {e.name}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  </header>
+
+  <div class="container art-body">
+    <article class="art-main">
+      <KeyFindings items={d.keyFindings} lang={lang} />
+      <div class="prose">
+        <Content />
+      </div>
+
+      {d.mitre.length > 0 && (
+        <section aria-labelledby="attack-h">
+          <h2 id="attack-h" class="sec-h">MITRE ATT&CK mapping</h2>
+          <AttackTable rows={d.mitre} />
+        </section>
+      )}
+
+      {(d.iocs.length > 0 || d.observables.length > 0) && (
+        <section aria-labelledby="ioc-h">
+          <h2 id="ioc-h" class="sec-h">Indicators of compromise</h2>
+          <IocTable iocs={d.iocs} observables={d.observables} lang={lang} />
+        </section>
+      )}
+
+      <footer class="art-foot">
+        <p>
+          {d.reportId} · TLP:{d.tlp} under FIRST TLP 2.0 ·
+          {zh ? ' 引用本研究請附研究編號與固定網址。' : ' Cite this research with its report ID and permalink.'}
+        </p>
+      </footer>
+    </article>
+
+    {toc.length > 0 && (
+      <aside class="toc-aside">
+        <nav class="tocbox" aria-label={zh ? '目錄' : 'Table of contents'}>
+          <p class="tt">{zh ? '目錄' : 'Contents'}</p>
+          <ol>
+            {toc.map((h) => (
+              <li><a href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+    )}
+  </div>
+</Base>
+
+<style>
+  .art-head {
+    background: var(--card);
+    border-bottom: 1px solid #e5eaf1;
+    padding: 36px 0 28px;
+  }
+  .crumb {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .crumb b {
+    color: var(--green-deep);
+    font-weight: 600;
+  }
+  .badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .draft {
+    background: var(--med-tint);
+    color: var(--med-text);
+    border: 1px dashed var(--med);
+  }
+  h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 0 0 10px;
+    max-width: 30ch;
+  }
+  .dek {
+    font-size: 16.5px;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+    max-width: var(--content-w);
+    line-height: 1.7;
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .author-link {
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .author-link:hover {
+    color: var(--green-deep);
+  }
+  .scope {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .scope span {
+    background: #eef1f6;
+    color: var(--ink-2);
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .scope span b {
+    color: var(--cat-detect);
+    font-weight: 600;
+  }
+  .entities {
+    margin-top: 8px;
+  }
+  .art-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 40px;
+    padding-top: 36px;
+  }
+  .sec-h {
+    font-size: 22px;
+    margin: 40px 0 14px;
+  }
+  .art-foot {
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .tocbox {
+    position: sticky;
+    top: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .tt {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  li {
+    border-left: 2px solid #e5eaf1;
+  }
+  li a {
+    display: block;
+    padding: 5px 0 5px 12px;
+    color: var(--ink-2);
+  }
+  li a:hover {
+    color: var(--green-deep);
+    text-decoration: none;
+  }
+  @media (max-width: 1023px) {
+    .art-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-aside {
+      order: -1;
+    }
+    .tocbox {
+      position: static;
+    }
+  }
+</style>

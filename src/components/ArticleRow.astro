@@ -1,0 +1,82 @@
+---
+import CategoryBadge from './CategoryBadge.astro';
+import { formatDate, type Lang } from '../lib/site';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const slug = entry.id.replace(/^(zh-tw|en)\//, '');
+const href = `/${lang}/research/${slug}/`;
+---
+
+<article class="arow">
+  <CategoryBadge category={entry.data.category} lang={lang} />
+  <div class="t">
+    <h3>
+      <a href={href}>{entry.data.title}</a>
+      {entry.data.draft && <span class="draft-chip">DRAFT</span>}
+    </h3>
+    <p>{entry.data.description}</p>
+  </div>
+  <p class="m">
+    <time datetime={entry.data.published.toISOString().slice(0, 10)}>{formatDate(entry.data.published, lang)}</time>
+  </p>
+</article>
+
+<style>
+  .arow {
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid #e5eaf1;
+  }
+  .arow:last-child {
+    border-bottom: none;
+  }
+  .t {
+    flex: 1;
+  }
+  h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  h3 a {
+    color: var(--ink);
+  }
+  h3 a:hover {
+    color: var(--green-deep);
+  }
+  p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .m {
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .draft-chip {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: var(--med-tint);
+    color: var(--med-text);
+    border: 1px dashed var(--med);
+    vertical-align: 2px;
+    margin-left: 6px;
+  }
+  @media (max-width: 767px) {
+    .arow {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>
