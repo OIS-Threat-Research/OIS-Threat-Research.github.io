@@ -23,10 +23,29 @@ const authors = defineCollection({
 });
 
 const HASH_TYPES = ['sha256', 'sha1', 'md5'] as const;
+// 主機痕跡（檔案路徑、字串/密碼、mutex、登錄機碼、檔名）與 hash 一樣沒有網路「活動」狀態，
+// 只以 confidence 與 lastVerified 描述；它們是已確認的本機 IOC，不進 observables。
+const HOST_TYPES = ['path', 'filename', 'mutex', 'registry', 'string'] as const;
+const NO_STATUS_TYPES = [...HASH_TYPES, ...HOST_TYPES] as const;
 
 const ioc = z
   .object({
-    type: z.enum(['domain', 'ipv4', 'ipv6', 'url', 'email', 'certificate', 'sha256', 'sha1', 'md5']),
+    type: z.enum([
+      'domain',
+      'ipv4',
+      'ipv6',
+      'url',
+      'email',
+      'certificate',
+      'sha256',
+      'sha1',
+      'md5',
+      'path',
+      'filename',
+      'mutex',
+      'registry',
+      'string',
+    ]),
     value: z.string(),
     firstSeen: z.string().optional(),
     lastSeen: z.string().optional(),
@@ -36,14 +55,16 @@ const ioc = z
       .optional(),
     confidence: z.enum(['low', 'moderate', 'high']),
     source: z.string().optional(),
+    // 供 IOC 表顯示的脈絡（對應的檔名/角色，或本機痕跡的說明）
+    note: z.string().optional(),
     expires: z.string().optional(),
   })
   .superRefine((v, ctx) => {
-    // 治理規則：hash 不會「活動」，不掛 status，只以 confidence 與 lastVerified 描述
-    if ((HASH_TYPES as readonly string[]).includes(v.type) && v.status) {
+    // 治理規則：hash 與主機痕跡不會「活動」，不掛 status，只以 confidence 與 lastVerified 描述
+    if ((NO_STATUS_TYPES as readonly string[]).includes(v.type) && v.status) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: `hash 類 IOC（${v.type}）不使用 status 欄位，只顯示 confidence 與 lastVerified`,
+        message: `${v.type} 類 IOC 不使用 status 欄位，只顯示 confidence 與 lastVerified`,
       });
     }
   });

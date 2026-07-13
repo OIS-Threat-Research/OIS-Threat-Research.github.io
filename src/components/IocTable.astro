@@ -8,6 +8,7 @@ interface Ioc {
   lastVerified?: string;
   status?: string;
   confidence: string;
+  note?: string;
 }
 interface Observable {
   type: string;
@@ -44,6 +45,11 @@ const TYPE_LABEL: Record<string, string> = {
   sha256: 'SHA256',
   sha1: 'SHA1',
   md5: 'MD5',
+  path: 'Path',
+  filename: 'Filename',
+  mutex: 'Mutex',
+  registry: 'Registry',
+  string: 'String',
 };
 
 function cap(s: string): string {
@@ -68,7 +74,10 @@ function cap(s: string): string {
         {iocs.map((i) => (
           <tr>
             <td>{TYPE_LABEL[i.type] ?? i.type}</td>
-            <td class="defang">{i.value}</td>
+            <td class="defang">
+              {i.value}
+              {i.note && <span class="ioc-note">{i.note}</span>}
+            </td>
             <td>{i.firstSeen ?? '—'}</td>
             <td>{i.lastVerified ?? '—'}</td>
             <td><span class="chip-conf">{cap(i.confidence)}</span></td>
@@ -143,6 +152,16 @@ function cap(s: string): string {
   .none {
     font-size: 11px;
     color: var(--muted);
+  }
+  .ioc-note {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    word-break: normal;
+    line-height: 1.5;
   }
   .obs {
     margin-top: 14px;

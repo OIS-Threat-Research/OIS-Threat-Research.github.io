@@ -10,7 +10,8 @@ import { getEntries } from 'astro:content';
 
 const research = await getResearch('zh-TW');
 const [featured, ...rest] = research;
-const latest = rest.slice(0, 5);
+// 只有一篇時，featured 會佔用旗艦卡；退回顯示全部，避免「最新研究」清單空白
+const latest = rest.length > 0 ? rest.slice(0, 5) : research.slice(0, 5);
 const featuredAuthors = featured ? (await getEntries(featured.data.authors)).map((a) => a.data.name) : [];
 ---
 
