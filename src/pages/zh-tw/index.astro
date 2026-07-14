@@ -17,7 +17,7 @@ const featuredAuthors = featured ? (await getEntries(featured.data.authors)).map
 
 <Base
   title={`${SITE.titleZh} — 開啟資安威脅研究`}
-  description="OIS Threat Research 是開啟資安的威脅研究團隊，聚焦台灣與東亞的威脅活動，從第一線 IR 案件、惡意程式逆向到可直接部署的偵測內容。"
+  description="OIS Threat Research 是開啟資安的威脅研究團隊，聚焦台灣與東亞。從第一線事件現場出發，拆解惡意程式、追蹤威脅對手，揭露攻擊背後的工具、手法與意圖。"
   lang="zh-tw"
   path="/zh-tw/"
   alternates={[
@@ -31,7 +31,8 @@ const featuredAuthors = featured ? (await getEntries(featured.data.authors)).map
         <p class="ey">開啟資安 · OIS Threat Research</p>
         <h1>Seeing farther.<br />Looking deeper.</h1>
         <p class="sub">
-          OIS Threat Research 團隊深入威脅核心，從第一線 IR 案件、惡意程式逆向到可直接部署的偵測內容。
+          <strong class="lead">追進攻擊鏈，看見威脅全貌。</strong>
+          OIS Threat Research 從第一線事件現場出發，拆解惡意程式、追蹤威脅對手，揭露攻擊背後的工具、手法與意圖。
         </p>
         <div class="cta">
           <a class="btn btn-dark-primary" href="/zh-tw/research/">最新研究</a>
@@ -113,6 +114,13 @@ const featuredAuthors = featured ? (await getEntries(featured.data.authors)).map
     margin: 0 0 24px;
     max-width: 46ch;
     line-height: 1.75;
+  }
+  .sub .lead {
+    display: block;
+    margin-bottom: 8px;
+    color: #f2f6fb;
+    font-weight: 700;
+    font-size: 16.5px;
   }
   .cta {
     display: flex;

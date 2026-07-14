@@ -1,6 +1,6 @@
 ---
 title: 深入銀狐 Part 1：載荷落地，Inno Setup 與 Pascal 的隱形載入鏈
-description: 銀狐 APT 以 Inno Setup 安裝器夾帶惡意 Pascal 腳本，在安裝過程即完成環境偵測、把整個 C 槽加入 Defender 排除、偵測防護軟體後停用網卡阻斷回報，再解密投放下一階段載入器 men.exe——本文還原這條偽裝成正常安裝的落地載入鏈。
+description: 銀狐 APT 以 Inno Setup 安裝器夾帶惡意 Pascal 腳本，在安裝過程即完成環境偵測、把整個 C 槽加入 Defender 排除、偵測防護軟體後停用網卡阻斷回報，再解密投放下一階段載入器 men.exe。本文還原這條偽裝成正常安裝的落地載入鏈。
 published: 2026-02-11
 authors: [dinlon5566]
 reportId: OIS-2026-002
