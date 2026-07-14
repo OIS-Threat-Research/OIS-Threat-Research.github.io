@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oisthreat.com/sitemap-index.xml
