@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" font-family="'Inter Variable', Inter, 'Noto Sans TC', sans-serif" role="img" aria-label="銀狐 Part 1 與 Part 2 的執行鏈檔案關係圖：Inno Setup 安裝器 Hysij.exe 投放 main.xml、man.dat、funzip.b 與 server.log，經 funzip.exe 投放並執行 setup.exe 與 men.exe；men.exe 投放 tree.exe 解出 bypass.exe、NVIDIA.exe、X.vbe、me.key，以 BYOVD 載入 NSecKrnl.sys、以 rwdriver.sys 致盲 EDR，並側載 log.dll 載入 ValleyRAT 核心。">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L6,3 L0,6 z" fill="#8a90a0"/>
+    </marker>
+    <style>
+      .n   { fill:#eeeefb; stroke:#8f86cf; stroke-width:1.2; }
+      .drv { fill:#f1effb; stroke:#8f86cf; stroke-width:1.2; }
+      .core{ fill:#e7f6ee; stroke:#5aa87d; stroke-width:1.3; }
+      .t   { font-size:12px; fill:#34324c; text-anchor:middle; }
+      .sg  { fill:#fcfce9; stroke:#dcdc93; stroke-width:1; }
+      .sgl { font-size:11.5px; fill:#9a9540; text-anchor:middle; }
+      .e   { fill:none; stroke:#8a90a0; stroke-width:1.3; }
+      .ed  { fill:none; stroke:#9aa0b0; stroke-width:1.2; stroke-dasharray:3 3; }
+      .el  { font-size:10.5px; fill:#5a6478; text-anchor:middle; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1600" height="840" rx="8" fill="#f8f9fc"/>
+
+  <!-- subgraphs (behind) -->
+  <rect class="sg" x="250" y="84" width="650" height="200" rx="6"/>
+  <text class="sgl" x="262" y="100" text-anchor="start">Inno Setup installer</text>
+  <rect class="sg" x="545" y="468" width="850" height="262" rx="6"/>
+  <text class="sgl" x="970" y="484">tree.exe.unzip</text>
+  <rect class="sg" x="700" y="560" width="440" height="78" rx="6"/>
+  <text class="sgl" x="920" y="575">me.key.unzip</text>
+
+  <!-- edges -->
+  <path class="e" d="M520,66 C530,82 545,92 558,98" marker-end="url(#ah)"/>
+  <path class="e" d="M525,133 C450,150 395,166 372,175" marker-end="url(#ah)"/>
+  <text class="el" x="432" y="150">Drop</text>
+  <path class="e" d="M548,133 C505,152 478,166 464,175" marker-end="url(#ah)"/>
+  <text class="el" x="523" y="150">Drop</text>
+  <path class="e" d="M600,130 C700,148 765,164 798,175" marker-end="url(#ah)"/>
+  <text class="el" x="702" y="150">Drop</text>
+  <path class="e" d="M795,208 C765,220 752,226 742,233" marker-end="url(#ah)"/>
+  <path class="ed" d="M405,206 C520,240 620,246 670,249" marker-end="url(#ah)"/>
+  <text class="el" x="470" y="236">Read</text>
+  <path class="e" d="M688,264 C500,292 400,306 364,321" marker-end="url(#ah)"/>
+  <text class="el" x="452" y="300">Drop &amp; Execute</text>
+  <path class="e" d="M748,262 C792,286 812,302 826,321" marker-end="url(#ah)"/>
+  <text class="el" x="838" y="300">Drop &amp; Execute</text>
+  <path class="e" d="M512,122 C300,150 276,400 276,470 C276,650 360,730 420,742" marker-end="url(#ah)"/>
+  <text class="el" x="290" y="452">Drop</text>
+  <path class="e" d="M800,352 C520,388 372,400 328,406" marker-end="url(#ah)"/>
+  <text class="el" x="404" y="390">Drop &amp; Execute</text>
+  <path class="e" d="M806,356 C660,388 548,400 474,406" marker-end="url(#ah)"/>
+  <text class="el" x="560" y="390">Execute</text>
+  <path class="e" d="M802,356 C600,425 490,505 458,566" marker-end="url(#ah)"/>
+  <text class="el" x="592" y="474">Drop</text>
+  <path class="e" d="M828,357 C818,440 814,520 812,582" marker-end="url(#ah)"/>
+  <text class="el" x="826" y="474">Execute</text>
+  <path class="e" d="M866,356 C1010,432 1052,522 1058,582" marker-end="url(#ah)"/>
+  <text class="el" x="1086" y="474">Execute</text>
+  <path class="ed" d="M852,357 C902,412 926,452 938,486" marker-end="url(#ah)"/>
+  <text class="el" x="905" y="432">StartUpTask</text>
+  <path class="ed" d="M878,344 C1100,360 1250,382 1314,403" marker-end="url(#ah)"/>
+  <text class="el" x="1176" y="374">WdcRunTaskAsInteractiveUser</text>
+  <path class="e" d="M1360,436 L1360,482" marker-end="url(#ah)"/>
+  <text class="el" x="1442" y="462">Execute (User privilege)</text>
+  <path class="e" d="M1346,516 C1332,544 1316,560 1302,576" marker-end="url(#ah)"/>
+  <text class="el" x="1424" y="548">Execute (High privilege)</text>
+  <path class="e" d="M500,585 C525,587 538,588 552,589" marker-end="url(#ah)"/>
+  <text class="el" x="528" y="576">Unzip</text>
+  <path class="e" d="M600,606 C650,620 700,612 736,603" marker-end="url(#ah)"/>
+  <text class="el" x="666" y="620">unzip</text>
+  <path class="ed" d="M912,521 C872,545 842,566 820,582" marker-end="url(#ah)"/>
+  <text class="el" x="856" y="548">Execute</text>
+  <path class="ed" d="M980,518 C1120,540 1200,556 1246,576" marker-end="url(#ah)"/>
+  <text class="el" x="1128" y="546">Execute</text>
+  <path class="e" d="M810,616 L810,677" marker-end="url(#ah)"/>
+  <text class="el" x="812" y="652">Sideloading</text>
+  <path class="e" d="M1058,616 L1058,659" marker-end="url(#ah)"/>
+  <text class="el" x="1082" y="642">IOCTL</text>
+  <path class="ed" d="M962,616 C1000,636 1020,648 1040,661" marker-end="url(#ah)"/>
+  <path class="e" d="M1290,611 L1290,659" marker-end="url(#ah)"/>
+  <text class="el" x="1360" y="636">Drop &amp; Load</text>
+  <path class="e" d="M792,711 C772,724 758,730 748,729" marker-end="url(#ah)"/>
+  <text class="el" x="700" y="709">Drop &amp; Load</text>
+  <path class="e" d="M832,711 C888,727 928,731 956,731" marker-end="url(#ah)"/>
+  <text class="el" x="902" y="709">Drop &amp; Load</text>
+  <path class="e" d="M778,710 C650,730 542,738 500,742" marker-end="url(#ah)"/>
+  <text class="el" x="612" y="726">RC4 Decrypt</text>
+  <path class="e" d="M470,764 L470,793" marker-end="url(#ah)"/>
+  <text class="el" x="500" y="783">Execute</text>
+
+  <!-- nodes -->
+  <circle class="n" cx="520" cy="40" r="26"/>
+  <text class="t" x="520" y="37">User</text>
+  <text class="t" x="520" y="50">Startup</text>
+
+  <g><rect class="n" x="512" y="99" width="96" height="34" rx="4"/><text class="t" x="560" y="120">Hysij.exe</text></g>
+  <g><rect class="n" x="315" y="176" width="90" height="32" rx="4"/><text class="t" x="360" y="196">main.xml</text></g>
+  <g><rect class="n" x="413" y="176" width="90" height="32" rx="4"/><text class="t" x="458" y="196">man.dat</text></g>
+  <g><rect class="n" x="775" y="176" width="90" height="32" rx="4"/><text class="t" x="820" y="196">funzip.b</text></g>
+  <g><rect class="n" x="672" y="234" width="96" height="32" rx="4"/><text class="t" x="720" y="254">funzip.exe</text></g>
+
+  <g><rect class="n" x="312" y="323" width="96" height="34" rx="4"/><text class="t" x="360" y="344">setup.exe</text></g>
+  <g><rect class="n" x="782" y="323" width="96" height="34" rx="4"/><text class="t" x="830" y="344">men.exe</text></g>
+
+  <g><rect class="n" x="255" y="404" width="90" height="32" rx="4"/><text class="t" x="300" y="424">del.bat</text></g>
+  <g><rect class="n" x="384" y="404" width="172" height="32" rx="4"/><text class="t" x="470" y="424">LetsPro.exe (not deployed)</text></g>
+  <g><rect class="n" x="1309" y="404" width="102" height="32" rx="4"/><text class="t" x="1360" y="424">taskhost.exe</text></g>
+  <g><rect class="n" x="1309" y="484" width="102" height="32" rx="4"/><text class="t" x="1360" y="504">bypass.exe</text></g>
+
+  <g><rect class="n" x="410" y="569" width="90" height="32" rx="4"/><text class="t" x="455" y="589">tree.exe</text></g>
+  <g><rect class="n" x="895" y="489" width="90" height="32" rx="4"/><text class="t" x="940" y="509">X.vbe</text></g>
+  <g><rect class="n" x="555" y="574" width="90" height="32" rx="4"/><text class="t" x="600" y="594">me.key</text></g>
+
+  <g><rect class="n" x="739" y="584" width="142" height="32" rx="4"/><text class="t" x="810" y="604">NtHandleCallback.exe</text></g>
+  <g><rect class="n" x="914" y="584" width="96" height="32" rx="4"/><text class="t" x="962" y="604">rwdriver.cat</text></g>
+  <g><rect class="n" x="1015" y="584" width="86" height="32" rx="4"/><text class="t" x="1058" y="604">main.exe</text></g>
+
+  <g><rect class="n" x="1239" y="579" width="102" height="32" rx="4"/><text class="t" x="1290" y="599">NVIDIA.exe</text></g>
+  <g><rect class="n" x="1115" y="662" width="90" height="32" rx="4"/><text class="t" x="1160" y="682">kail.exe</text></g>
+
+  <g><polygon class="drv" points="1240,661 1352,661 1340,695 1228,695"/><text class="t" x="1290" y="682">NSecKrnl.sys</text></g>
+  <g><polygon class="drv" points="1008,661 1120,661 1108,695 996,695"/><text class="t" x="1058" y="682">rwdriver.sys</text></g>
+  <g><rect class="n" x="766" y="679" width="88" height="32" rx="4"/><text class="t" x="810" y="699">log.dll</text></g>
+
+  <g><rect class="n" x="422" y="732" width="96" height="32" rx="4"/><text class="t" x="470" y="752">server.log</text></g>
+  <g><polygon class="drv" points="697,731 803,731 791,765 685,765"/><text class="t" x="744" y="752">Cndom6.sys</text></g>
+  <g><polygon class="drv" points="917,731 1023,731 1011,765 905,765"/><text class="t" x="964" y="752">XiaoH.sys</text></g>
+  <g><rect class="core" x="410" y="795" width="120" height="34" rx="4"/><text class="t" x="470" y="816">Silver Fox Core</text></g>
+</svg>
