@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 500" font-family="'Inter Variable', Inter, 'Noto Sans TC', sans-serif" role="img" aria-label="log.dll three-thread orchestration: after the host loads log.dll it spawns three parallel threads — T1 reads and RC4-decrypts Server.log then memory-maps and starts ValleyRAT; T2 drops the Cndom6 and XiaoH drivers, creates services, and sends IOCTLs for rootkit and network filtering; T3 uses PowerShell to keep re-adding C:\Users\Public\Pictures to the Defender exclusion list.">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L6,3 L0,6 z" fill="#8a90a0"/>
+    </marker>
+    <style>
+      .ttl { font-size:14.5px; font-weight:600; text-anchor:middle; }
+      .sub { font-size:11px; text-anchor:middle; }
+      .e   { fill:none; stroke:#8a90a0; stroke-width:1.4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1140" height="500" rx="8" fill="#f8f9fc"/>
+
+  <!-- edges -->
+  <path class="e" d="M145,235 H222" marker-end="url(#ah)"/>
+  <path class="e" d="M385,235 H405 M405,80 V390"/>
+  <path class="e" d="M405,80 H417" marker-end="url(#ah)"/>
+  <path class="e" d="M405,235 H417" marker-end="url(#ah)"/>
+  <path class="e" d="M405,390 H417" marker-end="url(#ah)"/>
+  <path class="e" d="M620,80 H657" marker-end="url(#ah)"/>
+  <path class="e" d="M860,80 H897" marker-end="url(#ah)"/>
+  <path class="e" d="M620,235 H657" marker-end="url(#ah)"/>
+  <path class="e" d="M860,235 H897" marker-end="url(#ah)"/>
+  <path class="e" d="M620,390 H657" marker-end="url(#ah)"/>
+  <path class="e" d="M860,390 H897" marker-end="url(#ah)"/>
+  <path class="e" d="M1000,426 C1000,470 760,470 760,428" marker-end="url(#ah)"/>
+
+  <!-- host + module -->
+  <g><rect x="25" y="205" width="120" height="60" rx="6" fill="#fdeef0" stroke="#d3999f" stroke-width="1.3"/>
+     <text class="ttl" x="85" y="240" fill="#8a4a50">Host</text></g>
+  <g><rect x="222" y="203" width="163" height="64" rx="6" fill="#eef1f4" stroke="#a8b0ba" stroke-width="1.3"/>
+     <text class="ttl" x="303" y="230" fill="#3c434c">log.dll load</text>
+     <text class="sub" x="303" y="250" fill="#6a727c">DllMain entry</text></g>
+
+  <!-- T1 (blue) -->
+  <g><rect x="420" y="44" width="200" height="72" rx="6" fill="#eef0fc" stroke="#8f9de0" stroke-width="1.3"/>
+     <text class="ttl" x="520" y="76" fill="#333f92">Read Server.log</text>
+     <text class="sub" x="520" y="96" fill="#5a68bf">fopen + fread</text></g>
+  <g><rect x="660" y="44" width="200" height="72" rx="6" fill="#eef0fc" stroke="#8f9de0" stroke-width="1.3"/>
+     <text class="ttl" x="760" y="76" fill="#333f92">RC4 decrypt + PE map</text>
+     <text class="sub" x="760" y="96" fill="#5a68bf">in-place + manual map</text></g>
+  <g><rect x="900" y="44" width="200" height="72" rx="6" fill="#eef0fc" stroke="#8f9de0" stroke-width="1.3"/>
+     <text class="ttl" x="1000" y="76" fill="#333f92">Start ValleyRAT</text>
+     <text class="sub" x="1000" y="96" fill="#5a68bf">NtHandleCallback</text></g>
+
+  <!-- T2 (red) -->
+  <g><rect x="420" y="199" width="200" height="72" rx="6" fill="#fdecec" stroke="#dd9a9a" stroke-width="1.3"/>
+     <text class="ttl" x="520" y="231" fill="#9e4040">Drop both drivers</text>
+     <text class="sub" x="520" y="251" fill="#bf6262">Cndom6 + XiaoH</text></g>
+  <g><rect x="660" y="199" width="200" height="72" rx="6" fill="#fdecec" stroke="#dd9a9a" stroke-width="1.3"/>
+     <text class="ttl" x="760" y="231" fill="#9e4040">Create &amp; start service</text>
+     <text class="sub" x="760" y="251" fill="#bf6262">delete after start</text></g>
+  <g><rect x="900" y="199" width="200" height="72" rx="6" fill="#fdecec" stroke="#dd9a9a" stroke-width="1.3"/>
+     <text class="ttl" x="1000" y="231" fill="#9e4040">Send IOCTL</text>
+     <text class="sub" x="1000" y="251" fill="#bf6262">rootkit + net filter</text></g>
+
+  <!-- T3 (tan) -->
+  <g><rect x="420" y="354" width="200" height="72" rx="6" fill="#fbf3e1" stroke="#d6c088" stroke-width="1.3"/>
+     <text class="ttl" x="520" y="386" fill="#856822">Query exclusion</text>
+     <text class="sub" x="520" y="406" fill="#a5863f">PowerShell read-back</text></g>
+  <g><rect x="660" y="354" width="200" height="72" rx="6" fill="#fbf3e1" stroke="#d6c088" stroke-width="1.3"/>
+     <text class="ttl" x="760" y="386" fill="#856822">Add exclusion path</text>
+     <text class="sub" x="760" y="406" fill="#a5863f">Add-MpPreference</text></g>
+  <g><rect x="900" y="354" width="200" height="72" rx="6" fill="#fbf3e1" stroke="#d6c088" stroke-width="1.3"/>
+     <text class="ttl" x="1000" y="386" fill="#856822">Loop &amp; verify</text>
+     <text class="sub" x="1000" y="406" fill="#a5863f">until read-back confirms</text></g>
+</svg>
