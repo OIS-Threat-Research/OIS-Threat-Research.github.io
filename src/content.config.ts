@@ -25,7 +25,7 @@ const authors = defineCollection({
 const HASH_TYPES = ['sha256', 'sha1', 'md5'] as const;
 // 主機痕跡（檔案路徑、字串/密碼、mutex、登錄機碼、檔名）與 hash 一樣沒有網路「活動」狀態，
 // 只以 confidence 與 lastVerified 描述；它們是已確認的本機 IOC，不進 observables。
-const HOST_TYPES = ['path', 'filename', 'mutex', 'registry', 'string'] as const;
+const HOST_TYPES = ['path', 'filename', 'mutex', 'registry', 'string', 'wallet'] as const;
 const NO_STATUS_TYPES = [...HASH_TYPES, ...HOST_TYPES] as const;
 
 const ioc = z
@@ -45,6 +45,7 @@ const ioc = z
       'mutex',
       'registry',
       'string',
+      'wallet',
     ]),
     value: z.string(),
     firstSeen: z.string().optional(),

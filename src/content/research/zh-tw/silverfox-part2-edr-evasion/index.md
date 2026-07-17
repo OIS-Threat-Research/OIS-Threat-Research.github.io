@@ -3,7 +3,7 @@ title: "深入銀狐 Part 2：失效工程：EDR 消失術"
 description: "銀狐載入鏈第二階段的控制程式 men.exe 專為「在 EDR 仍在線時清場」而設計：以 BYOVD 載入帶漏洞的簽章驅動在 Ring 0 強制終止防護，再用惡意驅動致盲並刪除 EDR，並以分段投放、延後解密與 DACL 反蒐證為 ValleyRAT 核心鋪路。"
 published: 2026-03-06
 authors: [dinlon5566, leo]
-reportId: OIS-2026-003
+reportId: OIS-2026-005
 
 category: malware
 attributionConfidence: high

@@ -11,7 +11,7 @@ description: One-sentence conclusion for readers in a hurry — what the threat 
 published: 2026-07-10
 updated: 2026-07-13
 authors: [dinlon5566]
-reportId: OIS-2026-001
+reportId: OIS-2099-001
 category: campaign
 assessment: significant
 attributionConfidence: moderate

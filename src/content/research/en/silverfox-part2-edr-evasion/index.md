@@ -3,7 +3,7 @@ title: "Inside Silver Fox, Part 2: Failure Engineering and the EDR Vanishing Act
 description: "Silver Fox's second-stage loader men.exe is built to clear the ground while EDR is still online: it uses BYOVD to load a vulnerable signed driver and force-terminate protection in Ring 0, adds a malicious driver to blind and delete EDR, and uses staged drops, delayed decryption, and DACL anti-forensics to pave the way for the ValleyRAT core."
 published: 2026-03-06
 authors: [dinlon5566, leo]
-reportId: OIS-2026-003
+reportId: OIS-2026-005
 
 category: malware
 attributionConfidence: high

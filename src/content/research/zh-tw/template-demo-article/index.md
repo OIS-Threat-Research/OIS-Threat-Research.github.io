@@ -15,7 +15,7 @@ updated: 2026-07-13        # 有修訂才填；修訂內容記在文末 Revision
 # authors 填 src/content/authors/ 的檔名 ID（不是顯示名稱）；ID 不存在 build 會失敗
 # 多位作者寫成 [id-one, id-two]
 authors: [dinlon5566]
-reportId: OIS-2026-001     # 格式 OIS-YYYY-NNN，全站唯一，引用與封面都用它
+reportId: OIS-2099-001     # 格式 OIS-YYYY-NNN，全站唯一，引用與封面都用它
 
 # ---- 分類與評估（依內容類型分流，只填自己該填的）----
 # category: campaign | malware | vulnerability | detection | threat-actor | report

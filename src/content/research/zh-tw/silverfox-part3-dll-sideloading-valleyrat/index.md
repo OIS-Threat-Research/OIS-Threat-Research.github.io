@@ -3,7 +3,7 @@ title: "深入銀狐 Part 3：從 DLL 側載到 ValleyRAT，完整拆解記憶�
 description: "銀狐載入鏈的最終使用者態環節：合法簽章的 NtHandleCallback.exe 側載惡意 log.dll，以三條並行執行緒同時 RC4 解密並在記憶體執行 ValleyRAT 核心、部署兩支核心驅動做反鑑識、維持 Defender 排除；ValleyRAT 把 C2 設定與 plugin 藏進 HKCU\\Console Registry，只刪檔或封 C2 都清不乾淨。"
 published: 2026-05-14
 authors: [dinlon5566]
-reportId: OIS-2026-004
+reportId: OIS-2026-007
 
 category: malware
 attributionConfidence: high
