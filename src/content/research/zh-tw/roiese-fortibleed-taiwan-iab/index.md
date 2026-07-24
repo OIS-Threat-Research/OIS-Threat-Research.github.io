@@ -113,5 +113,5 @@ http://223.200.***.**:44388/login    ************@***.***   TW   …（共 38 �
 - Hudson Rock, "FortiBleed — 73,932+ compromised Fortinet firewalls," <https://www.hudsonrock.com/fortinet>
 - K. Beaumont, "FortiBleed — 75k Fortinet firewalls have admin passwords cracked," DoublePulsar, 2026-06-17
 - Fortinet PSIRT, "Analysis of reported credential compromise of FortiGate devices," 2026-06-22
-- CISA, "CISA urges hardening Fortinet devices after reports of credential exposure," Alert AA26-169A, 2026-06-18
+- CISA, "CISA Urges Hardening Fortinet Devices After Reports of Credential Exposure," Alert, 2026-06-18, <https://www.cisa.gov/news-events/alerts/2026/06/18/cisa-urges-hardening-fortinet-devices-after-reports-credential-exposure>
 - 陳曉莉，〈FortiBleed 曝光逾 7 萬臺 Fortinet 設備憑證資料，臺灣受影響數量居全球第三〉，iThome，2026-06-18

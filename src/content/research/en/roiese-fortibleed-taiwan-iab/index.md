@@ -115,5 +115,5 @@ For organizations using FortiGate SSL-VPN or whose supply chain involves related
 - Hudson Rock, "FortiBleed — 73,932+ compromised Fortinet firewalls," <https://www.hudsonrock.com/fortinet>
 - K. Beaumont, "FortiBleed — 75k Fortinet firewalls have admin passwords cracked," DoublePulsar, 2026-06-17
 - Fortinet PSIRT, "Analysis of reported credential compromise of FortiGate devices," 2026-06-22
-- CISA, "CISA urges hardening Fortinet devices after reports of credential exposure," Alert AA26-169A, 2026-06-18
+- CISA, "CISA Urges Hardening Fortinet Devices After Reports of Credential Exposure," Alert, 2026-06-18, <https://www.cisa.gov/news-events/alerts/2026/06/18/cisa-urges-hardening-fortinet-devices-after-reports-credential-exposure>
 - Hsiao-Li Chen, "FortiBleed exposes credential data from 70,000+ Fortinet devices, with Taiwan third worst-hit globally," iThome, 2026-06-18 (in Chinese)
