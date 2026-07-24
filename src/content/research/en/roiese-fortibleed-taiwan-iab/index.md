@@ -23,10 +23,11 @@ relatedEntities:
   - { type: technique, name: Initial access brokering }
 
 mitre:
-  - { tactic: Resource development, id: T1650, note: An initial access broker resells FortiBleed-derived enterprise network access on the DarkForums dark web forum and Telegram }
-  - { tactic: Initial access, id: T1078, note: "Logs in with leaked, valid FortiGate/VPN credentials (Valid Accounts)" }
-  - { tactic: Initial access, id: T1133, note: Targets external-facing SSL-VPN and remote-access services }
-  - { tactic: Credential access, id: T1110.003, note: "FortiBleed originated from password spraying against weak-password, MFA-less devices; credential reuse extends this risk" }
+  - { tactic: Credential access, id: T1110.001, note: "FortiBleed's online logon attempts against weak-password, MFA-less FortiGate devices (Fortinet calls it brute-force)" }
+  - { tactic: Credential access, id: T1110.002, note: "Offline cracking of salted SHA-256 hashes from the leaked config data (per Beaumont)" }
+  - { tactic: Resource development, id: T1650, note: "Potential buyers can purchase or acquire existing enterprise network access from Roiese" }
+  - { tactic: Initial access, id: T1078, note: "Anticipated abuse where a buyer logs in with valid accounts after obtaining credentials" }
+  - { tactic: Initial access, id: T1133, note: "Anticipated abuse gaining initial access via SSL-VPN or external remote services" }
 
 keyFindings:
   - This is an initial access broker (IAB) secondary-distribution event in which a seller using the alias Roiese is offering network access to 96 Taiwanese enterprises on the DarkForums dark web forum and Telegram, sourced from the June 2026 FortiBleed credential leak.
@@ -51,7 +52,7 @@ On 17 July 2026, a seller on Telegram calling themselves "I'm Rois" posted a mes
 
 ## FortiBleed background
 
-This event stems from the large-scale FortiBleed credential leak of mid-June 2026. Security researcher Volodymyr "Bob" Diachenko found an exposed server during scanning that held a large volume of valid Fortinet VPN credentials — usernames, emails, and plaintext passwords — totaling 73,932 firewall URLs and 21,634 domains across 194 countries. Hudson Rock and researcher Kevin Beaumont sampled and verified the data as genuine, and the case was named "FortiBleed."
+This event stems from the large-scale FortiBleed credential leak of mid-June 2026. Security researcher Volodymyr "Bob" Diachenko found an exposed server during scanning that held a large volume of valid Fortinet VPN credentials — usernames, emails, and plaintext passwords — totaling 73,932 firewall URLs and 21,632 domains across 194 countries. Hudson Rock and researcher Kevin Beaumont sampled and verified the data as genuine, and the case was named "FortiBleed."
 
 Unlike Heartbleed, this is not a zero-day. Fortinet attributes it mainly to reuse of credentials leaked in prior incidents (FG-IR-26-060, FG-IR-25-647) and brute-forcing of devices with weak passwords and no MFA. The key weakness is credential storage: only from FortiOS 7.2.11/7.4.8/7.6.1 did it switch to PBKDF2, so on devices upgraded from older versions where the administrator never re-logged in, passwords remained as salted SHA-256, easy to crack offline. Beaumont, however, notes that the IPs in this dataset largely do not overlap with the 2025 Belsen Group leak, judges it not to be repackaged old data, and remains skeptical of Fortinet's "purely reused existing credentials" framing.
 
@@ -107,13 +108,15 @@ For organizations using FortiGate SSL-VPN or whose supply chain involves related
 - Immediately rotate credentials for external-facing SSL-VPN and management interfaces, especially where a service or managed relationship touches a FortiGate environment;
 - Confirm FortiOS is upgraded to a PBKDF2-based version, and reset passwords after upgrading to remove any residual SHA-256 hashes;
 - Enable phishing-resistant MFA across the board and reduce management-interface exposure;
-- Review firewall, VPN, and domain-controller logs for anomalous logins since mid-June 2026;
+- Diff the current FortiGate configuration against a known-good backup to confirm there are no unknown admin accounts, VPN users, newly exposed management interfaces, or unexpected policy, local-in policy, trusted-hosts, or other unauthorized changes;
+- If the FortiGate integrates with AD/LDAP, RADIUS, or other centralized identity providers, treat the bound accounts as potentially exposed: review their authentication records on domain controllers and other systems, and check for password reuse;
+- Review firewall, VPN, and domain-controller logs for anomalous logins, going back at least to mid-June 2026 and, where log retention allows, extending across the relevant Fortinet incident and the device's potential exposure window;
 - For individual-device FortiBleed exposure, self-check via Hudson Rock's FortiBleed lookup page.
 
 ## References
 
 - Hudson Rock, "FortiBleed — 73,932+ compromised Fortinet firewalls," <https://www.hudsonrock.com/fortinet>
 - K. Beaumont, "FortiBleed — 75k Fortinet firewalls have admin passwords cracked," DoublePulsar, 2026-06-17
-- Fortinet PSIRT, "Analysis of reported credential compromise of FortiGate devices," 2026-06-22
+- Carl Windsor, "Analysis of Reported Credential Compromise of FortiGate Devices," Fortinet PSIRT, 2026-06-19
 - CISA, "CISA Urges Hardening Fortinet Devices After Reports of Credential Exposure," Alert, 2026-06-18, <https://www.cisa.gov/news-events/alerts/2026/06/18/cisa-urges-hardening-fortinet-devices-after-reports-credential-exposure>
 - Hsiao-Li Chen, "FortiBleed exposes credential data from 70,000+ Fortinet devices, with Taiwan third worst-hit globally," iThome, 2026-06-18 (in Chinese)

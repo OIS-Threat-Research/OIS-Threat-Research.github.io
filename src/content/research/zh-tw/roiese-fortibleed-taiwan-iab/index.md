@@ -22,10 +22,11 @@ relatedEntities:
   - { type: technique, name: Initial access brokering }
 
 mitre:
-  - { tactic: Resource development, id: T1650, note: 初始存取掮客於暗網 DarkForums 與 Telegram 兜售 FortiBleed 外洩衍生之企業網路存取權 }
-  - { tactic: Initial access, id: T1078, note: 以外洩之 FortiGate／VPN 有效憑證登入（Valid Accounts） }
-  - { tactic: Initial access, id: T1133, note: 標的為對外之 SSL-VPN／遠端存取服務 }
-  - { tactic: Credential access, id: T1110.003, note: FortiBleed 源頭為對弱密碼、未啟用 MFA 設備之密碼潑灑；憑證重用延續此風險 }
+  - { tactic: Credential access, id: T1110.001, note: "FortiBleed 對弱密碼、未啟用 MFA 之 FortiGate 進行線上帳密嘗試（Fortinet 統稱 brute-force）" }
+  - { tactic: Credential access, id: T1110.002, note: "自外洩設定檔之 SHA-256 加鹽雜湊離線破解（Beaumont 描述）" }
+  - { tactic: Resource development, id: T1650, note: "潛在買家可向 Roiese 購買或取得既有企業網路存取權" }
+  - { tactic: Initial access, id: T1078, note: "買家取得憑證後以有效帳號登入之預期濫用" }
+  - { tactic: Initial access, id: T1133, note: "經 SSL-VPN／外部遠端服務取得初始存取之預期濫用" }
 
 keyFindings:
   - 這是一起初始存取掮客（IAB）二次散佈事件：化名 Roiese 的賣家於暗網論壇 DarkForums 與 Telegram 兜售 96 家台灣企業的網路存取權，資料源自 2026 年 6 月的 FortiBleed 憑證外洩。
@@ -50,7 +51,7 @@ draft: false
 
 ## FortiBleed 外洩背景
 
-該事件源於 2026 年 6 月中旬發生之 FortiBleed 大規模憑證外洩。資安研究人員 Volodymyr "Bob" Diachenko 於掃描時發現一台曝露在外的伺服器，內含大量有效的 Fortinet VPN 憑證，含使用者名稱、電子郵件與明文密碼，共 73,932 組防火牆 URL、21,634 個網域，橫跨 194 個國家。經 Hudson Rock 與研究人員 Kevin Beaumont 抽樣驗證確認為真，此案被命名為「FortiBleed」。
+該事件源於 2026 年 6 月中旬發生之 FortiBleed 大規模憑證外洩。資安研究人員 Volodymyr "Bob" Diachenko 於掃描時發現一台曝露在外的伺服器，內含大量有效的 Fortinet VPN 憑證，含使用者名稱、電子郵件與明文密碼，共 73,932 組防火牆 URL、21,632 個網域，橫跨 194 個國家。經 Hudson Rock 與研究人員 Kevin Beaumont 抽樣驗證確認為真，此案被命名為「FortiBleed」。
 
 與 Heartbleed 不同，本案並非零時差漏洞。Fortinet 指出主因為先前事件（FG-IR-26-060、FG-IR-25-647）外洩憑證的重複利用，並對密碼強度不足、未啟用 MFA 的設備進行暴力破解。關鍵破口在憑證儲存：FortiOS 7.2.11／7.4.8／7.6.1 起才改用 PBKDF2，由舊版升級後管理者若未重新登入，密碼仍以 SHA-256 加鹽形式留存，便於離線破解。惟 Beaumont 指出本資料集之 IP 與 2025 年 Belsen Group 外洩多不重疊，研判非舊資料重新包裝，對 Fortinet「純屬既有憑證重用」之定調持保留。
 
@@ -105,13 +106,15 @@ http://223.200.***.**:44388/login    ************@***.***   TW   …（共 38 �
 - 立即輪替對外 SSL-VPN／管理介面之帳號憑證，尤其服務或代管關係涉及 FortiGate 環境者；
 - 確認 FortiOS 已升級至採用 PBKDF2 的版本，並在升級後重新設定密碼以移除殘留的 SHA-256 舊雜湊；
 - 全面啟用防釣魚 MFA，限縮管理介面對外暴露面；
-- 檢視防火牆、VPN 與網域控制器日誌，比對 2026 年 6 月中旬以來的異常登入；
+- 將目前 FortiGate 設定與已知可信的設定備份進行差異比對，確認未出現未知的管理員帳號、VPN 使用者、對外開放的管理介面，以及非預期的 policy、local-in policy、trusted hosts 或其他未授權變更；
+- 若 FortiGate 介接 AD／LDAP、RADIUS 或其他集中式身分驗證，將相關綁定帳號一併視為可能外洩，檢查其於網域控制器及其他系統的驗證紀錄，並確認是否有密碼重用；
+- 檢視防火牆、VPN 與網域控制器日誌之異常登入，回溯時間至少至 2026 年 6 月中旬；在日誌保留能力允許下，進一步涵蓋相關 Fortinet 事件與設備可能曝險的期間；
 - 就 FortiBleed 個別設備之曝險，可至 Hudson Rock 的 FortiBleed 查詢頁自行查核。
 
 ## 參考資料
 
 - Hudson Rock, "FortiBleed — 73,932+ compromised Fortinet firewalls," <https://www.hudsonrock.com/fortinet>
 - K. Beaumont, "FortiBleed — 75k Fortinet firewalls have admin passwords cracked," DoublePulsar, 2026-06-17
-- Fortinet PSIRT, "Analysis of reported credential compromise of FortiGate devices," 2026-06-22
+- Carl Windsor, "Analysis of Reported Credential Compromise of FortiGate Devices," Fortinet PSIRT, 2026-06-19
 - CISA, "CISA Urges Hardening Fortinet Devices After Reports of Credential Exposure," Alert, 2026-06-18, <https://www.cisa.gov/news-events/alerts/2026/06/18/cisa-urges-hardening-fortinet-devices-after-reports-credential-exposure>
 - 陳曉莉，〈FortiBleed 曝光逾 7 萬臺 Fortinet 設備憑證資料，臺灣受影響數量居全球第三〉，iThome，2026-06-18
