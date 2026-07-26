@@ -1,0 +1,22 @@
+---
+// Google Analytics 4（gtag.js）
+import { GA_ID } from '../lib/site';
+
+const enabled = import.meta.env.PROD && GA_ID.length > 0;
+---
+
+{
+  enabled && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+      <script define:vars={{ GA_ID }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+      </script>
+    </>
+  )
+}

@@ -10,6 +10,8 @@ export const SITE = {
   github: 'https://github.com/OIS-Threat-Research',
 } as const;
 
+export const GA_ID = 'G-VPQGC50VC0';
+
 export type Lang = 'zh-tw' | 'en';
 
 export const NAV: Record<Lang, { label: string; href: string }[]> = {
