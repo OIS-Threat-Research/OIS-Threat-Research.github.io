@@ -72,7 +72,7 @@ const ioc = z
 
 const research = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
-  schema: z
+  schema: ({ image }) => z
     .object({
       title: z.string(),
       // dek：寫給沒時間讀全文的人的一句話結論
@@ -82,6 +82,8 @@ const research = defineCollection({
       // 作者為 src/content/authors/ 的檔名 ID；不存在的 ID 會使 build 失敗
       authors: z.array(reference('authors')).min(1),
       reportId: z.string().regex(/^OIS-\d{4}-\d{3}$/, '研究編號格式：OIS-YYYY-NNN'),
+      // 封面圖（選填，相對於文章資料夾，例如 ./cover.webp）；用於社群分享卡片 og:image
+      cover: image().optional(),
       category: z.enum(['campaign', 'malware', 'vulnerability', 'detection', 'threat-actor', 'report']),
 
       // 評估標示依內容類型分流；沒有公開 Methodology 前一律留空

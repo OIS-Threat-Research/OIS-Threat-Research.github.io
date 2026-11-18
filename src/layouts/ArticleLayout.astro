@@ -1,5 +1,6 @@
 ---
 import { render, getEntries } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
 import Base from './Base.astro';
 import CategoryBadge from '../components/CategoryBadge.astro';
 import AssessmentChip from '../components/AssessmentChip.astro';
@@ -26,6 +27,11 @@ const alternates = (await getAlternates(entry)).map((alt) => ({
   href: `/${alt.data.lang === 'zh-TW' ? 'zh-tw' : 'en'}/research/${slugOf(alt)}/`,
 }));
 alternates.push({ lang: d.lang, href: path });
+
+// 社群分享卡片：轉成 1200px 寬的 JPEG，避免部分平台不支援 WebP
+const ogImage = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg' })).src : undefined;
+// 文章頂部封面：產生不超過原圖寬度的 srcset
+const coverWidths = d.cover ? [...[640, 960, 1280].filter((w) => w < d.cover!.width), d.cover.width] : [];
 
 const ENTITY_TONE: Record<string, string> = {
   actor: 'actor',
@@ -60,7 +66,7 @@ const jsonLd = {
 const toc = headings.filter((h) => h.depth === 2);
 ---
 
-<Base title={`${d.title} | ${SITE.titleZh}`} description={d.description} lang={lang} path={path} alternates={alternates} jsonLd={jsonLd}>
+<Base title={`${d.title} | ${SITE.titleZh}`} description={d.description} lang={lang} path={path} alternates={alternates} jsonLd={jsonLd} ogImage={ogImage}>
   <header class="art-head">
     <div class="container">
       <nav class="crumb" aria-label={zh ? '路徑' : 'Breadcrumb'}>
@@ -111,6 +117,18 @@ const toc = headings.filter((h) => h.depth === 2);
 
   <div class="container art-body">
     <article class="art-main">
+      {d.cover && (
+        <div class="cover">
+          <Image
+            src={d.cover}
+            alt=""
+            widths={coverWidths}
+            sizes="(max-width: 1023px) calc(100vw - 48px), 862px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )}
       <KeyFindings items={d.keyFindings} lang={lang} />
       <div class="prose">
         <Content />
@@ -228,6 +246,15 @@ const toc = headings.filter((h) => h.depth === 2);
     grid-template-columns: minmax(0, 1fr) 250px;
     gap: 40px;
     padding-top: 36px;
+  }
+  .cover {
+    margin: 0 0 28px;
+  }
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
   }
   .sec-h {
     font-size: 22px;
