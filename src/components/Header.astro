@@ -3,10 +3,15 @@ import { NAV, type Lang } from '../lib/site';
 
 interface Props {
   lang: Lang;
+  /** 本頁的各語言版本（hreflang 代碼 + 路徑），由 Base 傳入 */
+  alternates?: { lang: string; href: string }[];
 }
-const { lang } = Astro.props;
+const { lang, alternates = [] } = Astro.props;
 const nav = NAV[lang];
 const otherLang: Lang = lang === 'zh-tw' ? 'en' : 'zh-tw';
+// 語言切換導向同一頁的另一語言版本；沒有對應版本（例如 404、未翻譯）才退回該語言首頁
+const otherHreflang = otherLang === 'zh-tw' ? 'zh-TW' : 'en';
+const switchHref = alternates.find((a) => a.lang === otherHreflang)?.href ?? `/${otherLang}/`;
 const langLabel = lang === 'zh-tw' ? 'EN' : '中';
 const menuLabel = lang === 'zh-tw' ? '選單' : 'Menu';
 const current = Astro.url.pathname;
@@ -23,7 +28,7 @@ const current = Astro.url.pathname;
           {item.label}
         </a>
       ))}
-      <a href={`/${otherLang}/`} class="lang-switch" aria-label={lang === 'zh-tw' ? 'Switch to English' : '切換至中文'}>
+      <a href={switchHref} class="lang-switch" aria-label={lang === 'zh-tw' ? 'Switch to English' : '切換至中文'}>
         {langLabel}
       </a>
     </nav>
@@ -37,7 +42,7 @@ const current = Astro.url.pathname;
     {nav.map((item) => (
       <a href={item.href}>{item.label}</a>
     ))}
-    <a href={`/${otherLang}/`}>{langLabel}</a>
+    <a href={switchHref}>{langLabel}</a>
   </div>
 </header>
 

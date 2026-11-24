@@ -59,7 +59,7 @@ const skipLabel = lang === 'zh-tw' ? '跳至主要內容' : 'Skip to content';
   </head>
   <body>
     <a class="skip-link" href="#main">{skipLabel}</a>
-    <Header lang={lang} />
+    <Header lang={lang} alternates={alternates} />
     <main id="main">
       <slot />
     </main>
