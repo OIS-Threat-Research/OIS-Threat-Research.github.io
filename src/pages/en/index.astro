@@ -37,7 +37,7 @@ const featuredAuthors = featured
           tracking adversaries, and exposing the tools, techniques, and intent behind attacks.
         </p>
         <div class="cta">
-          <a class="btn btn-dark-primary" href="/en/research/">Latest research</a>
+          <a class="btn btn-dark-primary" href="/en/research/">All research</a>
           <a class="btn btn-dark-outline" href="/en/about/">About</a>
         </div>
       </div>
@@ -46,15 +46,18 @@ const featuredAuthors = featured
         <a class="feat" href={`/en/research/${slugOf(featured)}/`}>
           <div class="fbody">
             <div class="fbadges">
+              <span class="badge fnew">Latest</span>
               <CategoryBadge category={featured.data.category} lang="en" />
               <AssessmentChip assessment={featured.data.assessment} cvss={featured.data.cvss} />
               {featured.data.draft && <span class="fdraft">DRAFT</span>}
+              <time class="fdate" datetime={featured.data.published.toISOString().slice(0, 10)}>
+                {formatDate(featured.data.published, 'en')}
+              </time>
             </div>
             <h2>{featured.data.title}</h2>
             <p>{featured.data.description}</p>
             <p class="fmeta">
-              {formatDate(featured.data.published, 'en')} · {featuredAuthors.join(', ')} ·{' '}
-              {featured.data.reportId}
+              {featuredAuthors.join(', ')} · {featured.data.reportId}
             </p>
             <span class="readmore">Read research →</span>
           </div>
@@ -73,7 +76,7 @@ const featuredAuthors = featured
 
   <section class="container latest" aria-labelledby="latest-h">
     <div class="sec-head">
-      <h2 id="latest-h">Latest research</h2>
+      <h2 id="latest-h">{rest.length > 0 ? 'More research' : 'Latest research'}</h2>
       <a href="/en/research/">All research →</a>
     </div>
     {latest.length > 0 ? (
@@ -147,6 +150,17 @@ const featuredAuthors = featured
     gap: 8px;
     flex-wrap: wrap;
     align-items: center;
+  }
+  .fnew {
+    background: var(--ois-green);
+    color: #06231a;
+  }
+  .fdate {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--on-dark-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .fdraft {
     font-size: 10px;
