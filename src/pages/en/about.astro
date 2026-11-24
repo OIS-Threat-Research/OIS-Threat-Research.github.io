@@ -1,6 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../lib/site';
+import { getResearch, slugOf } from '../../lib/research';
+import { ieeeCitation, ieeeFormat } from '../../lib/cite';
+
+// Citation example: pinned to the Roiese article, falling back to the latest one
+const research = await getResearch('en');
+const sample = research.find((e) => slugOf(e) === 'roiese-fortibleed-taiwan-iab') ?? research[0];
+const sampleCitation = sample ? await ieeeCitation(sample, 'en') : null;
 ---
 
 <Base
@@ -26,11 +33,20 @@ import { SITE } from '../../lib/site';
         Asia-Pacific region, malware reverse engineering, vulnerability research, and deployable
         detection content. Unless otherwise marked, content is published as TLP:CLEAR under FIRST TLP 2.0.
       </p>
-      <h2>Contact and disclosure</h2>
+      <h2>Contact</h2>
       <p>
-        Responsible disclosure policy, PGP keys, and citation guidance are being prepared. For
-        research-related contact, use the official channels at <a href={SITE.companyUrl}>openinfosec.com</a>.
+        For research-related contact, use the official channels at <a href={SITE.companyUrl}>openinfosec.com</a>.
       </p>
+      <h2>Citation</h2>
+      <p>When citing research from this site, use the IEEE format for web pages:</p>
+      <p class="cite">{ieeeFormat('en')}</p>
+      {sampleCitation && (
+        <>
+          <p>Example:</p>
+          <p class="cite">[1] {sampleCitation}</p>
+        </>
+      )}
+      <p>Each article carries its own ready-to-copy citation at the end of the page.</p>
     </div>
   </div>
 </Base>
@@ -39,5 +55,15 @@ import { SITE } from '../../lib/site';
   h1 {
     font-size: 28px;
     margin: 44px 0 20px;
+  }
+  .cite {
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
   }
 </style>

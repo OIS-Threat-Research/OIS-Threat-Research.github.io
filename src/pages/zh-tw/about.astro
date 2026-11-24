@@ -1,6 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../lib/site';
+import { getResearch, slugOf } from '../../lib/research';
+import { ieeeCitation, ieeeFormat } from '../../lib/cite';
+
+// 引用範例：固定用 Roiese 一文，該文不存在時退回最新一篇
+const research = await getResearch('zh-TW');
+const sample = research.find((e) => slugOf(e) === 'roiese-fortibleed-taiwan-iab') ?? research[0];
+const sampleCitation = sample ? await ieeeCitation(sample, 'zh-tw') : null;
 ---
 
 <Base
@@ -27,11 +34,20 @@ import { SITE } from '../../lib/site';
       <div class="brand-block">
         <img src="/brand/ois-lockup-bilingual.png" alt="開啟資安 Open InfoSec 雙語標準字" width="280" />
       </div>
-      <h2>聯絡與揭露</h2>
+      <h2>聯絡</h2>
       <p>
-        負責任揭露政策、PGP 金鑰與引用格式頁面建置中。研究相關聯絡請透過
-        <a href={SITE.companyUrl}>openinfosec.com</a> 的官方管道。
+        研究相關聯絡請透過 <a href={SITE.companyUrl}>openinfosec.com</a> 的官方管道。
       </p>
+      <h2>引用格式</h2>
+      <p>引用本站研究時，請採用 IEEE 網頁引用格式：</p>
+      <p class="cite">{ieeeFormat('zh-tw')}</p>
+      {sampleCitation && (
+        <>
+          <p>範例：</p>
+          <p class="cite">[1] {sampleCitation}</p>
+        </>
+      )}
+      <p>每篇研究的文末都附有該篇的引用文字，可直接複製使用。</p>
     </div>
   </div>
 </Base>
@@ -48,5 +64,15 @@ import { SITE } from '../../lib/site';
     padding: 28px;
     margin: 24px 0;
     display: inline-block;
+  }
+  .cite {
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
   }
 </style>

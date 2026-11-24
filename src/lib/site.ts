@@ -6,6 +6,9 @@ export const SITE = {
   taglineZh: '看得更遠更廣，也看得更深。',
   endorsementEn: 'A research initiative by Open Information Security Inc.',
   endorsementZh: '開啟資安威脅研究團隊',
+  // IEEE 引用格式中的網站／發布單位名稱
+  citePublisherZh: '開啟資安系統',
+  citePublisherEn: 'Open Information Security Inc.',
   companyUrl: 'https://www.openinfosec.com/',
   github: 'https://github.com/OIS-Threat-Research',
 } as const;
