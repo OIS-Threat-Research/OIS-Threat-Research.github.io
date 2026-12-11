@@ -65,6 +65,8 @@ const jsonLd = {
 };
 
 const toc = headings.filter((h) => h.depth === 2);
+// 標題在第一個冒號後優先換行：冒號後的部分包成 inline-block，一行放不下時整段移到下一行
+const titleSplit = d.title.match(/^(.+?(?:：|:\s))(.+)$/s);
 const citation = await ieeeCitation(entry, lang);
 ---
 
@@ -79,7 +81,9 @@ const citation = await ieeeCitation(entry, lang);
         <AssessmentChip assessment={d.assessment} cvss={d.cvss} />
         {d.draft && <span class="badge draft">DRAFT</span>}
       </div>
-      <h1>{d.title}</h1>
+      <h1 class:list={{ split: titleSplit }}>
+        {titleSplit ? <>{titleSplit[1]}<span class="tail">{titleSplit[2]}</span></> : d.title}
+      </h1>
       <p class="dek">{d.description}</p>
       <p class="meta">
         {authorEntries.map((a, i) => (
@@ -202,6 +206,13 @@ const citation = await ieeeCitation(entry, lang);
     font-size: clamp(26px, 4vw, 36px);
     margin: 0 0 10px;
     max-width: 30ch;
+  }
+  /* 有冒號的標題：不限欄寬，放得下就排成一行；放不下時在冒號後換行 */
+  h1.split {
+    max-width: none;
+  }
+  h1 .tail {
+    display: inline-block;
   }
   .dek {
     font-size: 16.5px;
